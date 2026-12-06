@@ -1,0 +1,3 @@
+# Preserve checked archive members and build inputs byte-for-byte on checkout.
+* -text
+r/sources.lock.csv whitespace=cr-at-eol

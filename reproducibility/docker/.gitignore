@@ -1,0 +1,27 @@
+# Local preparation and run outputs are not repository content.
+__pycache__/
+*.partial
+*.zip
+*.whl
+*.tar.gz
+*.deb
+/runs/
+/verification/
+/python/wheelhouse/
+/python/package/inputs/
+/python/package/reference/
+/python/package/determinism/
+/python/package/requirements.txt
+/r/sources/
+/r/package/inputs/
+/r/package/reference_results/
+
+# Override broad historical repository rules for these source/metadata files.
+!run_container.py
+!check_umap.py
+!r/package/run_curated_deseq2.R
+!r/package/required_raw_inputs.csv
+!r/sources.lock.csv
+!validation/r_environment/r-installed-packages.csv
+!validation/python_environment/system-packages.tsv
+!validation/r_environment/system-packages.tsv

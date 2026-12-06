@@ -1,0 +1,272 @@
+[
+  {
+    "package": "Jinja2",
+    "version": "3.0.3",
+    "filename": "Jinja2-3.0.3-py3-none-any.whl",
+    "sha256": "077ce6014f7b40d03b47d1f1ca4b0fc8328a692bd284016f806ed0eaca390ad8"
+  },
+  {
+    "package": "MarkupSafe",
+    "version": "2.0.1",
+    "filename": "MarkupSafe-2.0.1-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+    "sha256": "2d7d807855b419fc2ed3e631034685db6079889a1f01d5d9dac950f764da3dad"
+  },
+  {
+    "package": "anndata",
+    "version": "0.11.4",
+    "filename": "anndata-0.11.4-py3-none-any.whl",
+    "sha256": "fefebb1480316dfa5a23924aa9f74781d447484421bb0c788b0b2ca5e3b339d2"
+  },
+  {
+    "package": "array-api-compat",
+    "version": "1.13.0",
+    "filename": "array_api_compat-1.13.0-py3-none-any.whl",
+    "sha256": "c15026a0ddec42815383f07da285472e1b1ff2e632eb7afbcfe9b08fcbad9bf1"
+  },
+  {
+    "package": "captum",
+    "version": "0.8.0",
+    "filename": "captum-0.8.0-py3-none-any.whl",
+    "sha256": "b0465431f5cbc666d86c14ee853ee6155e97460369238f85bd10a241b87eea47"
+  },
+  {
+    "package": "contourpy",
+    "version": "1.3.2",
+    "filename": "contourpy-1.3.2-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+    "sha256": "9be002b31c558d1ddf1b9b415b162c603405414bacd6932d031c5b5a8b757f0d"
+  },
+  {
+    "package": "cycler",
+    "version": "0.12.1",
+    "filename": "cycler-0.12.1-py3-none-any.whl",
+    "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30"
+  },
+  {
+    "package": "exceptiongroup",
+    "version": "1.3.1",
+    "filename": "exceptiongroup-1.3.1-py3-none-any.whl",
+    "sha256": "a7a39a3bd276781e98394987d3a5701d0c4edffb633bb7a5144577f82c773598"
+  },
+  {
+    "package": "filelock",
+    "version": "3.20.3",
+    "filename": "filelock-3.20.3-py3-none-any.whl",
+    "sha256": "4b0dda527ee31078689fc205ec4f1c1bf7d56cf88b6dc9426c4f230e46c2dce1"
+  },
+  {
+    "package": "fonttools",
+    "version": "4.61.1",
+    "filename": "fonttools-4.61.1-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+    "sha256": "d8db08051fc9e7d8bc622f2112511b8107d8f27cd89e2f64ec45e9825e8288da"
+  },
+  {
+    "package": "fsspec",
+    "version": "2026.1.0",
+    "filename": "fsspec-2026.1.0-py3-none-any.whl",
+    "sha256": "cb76aa913c2285a3b49bdd5fc55b1d7c708d7208126b60f2eb8194fe1b4cbdcc"
+  },
+  {
+    "package": "h5py",
+    "version": "3.15.1",
+    "filename": "h5py-3.15.1-cp310-cp310-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+    "sha256": "4c45802bcb711e128a6839cb6c01e9ac648dc55df045c9542a675c771f15c8d5"
+  },
+  {
+    "package": "joblib",
+    "version": "1.5.3",
+    "filename": "joblib-1.5.3-py3-none-any.whl",
+    "sha256": "5fc3c5039fc5ca8c0276333a188bbd59d6b7ab37fe6632daa76bc7f9ec18e713"
+  },
+  {
+    "package": "kiwisolver",
+    "version": "1.4.9",
+    "filename": "kiwisolver-1.4.9-cp310-cp310-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+    "sha256": "d4efec7bcf21671db6a3294ff301d2fc861c31faa3c8740d1a94689234d1b415"
+  },
+  {
+    "package": "legacy-api-wrap",
+    "version": "1.5",
+    "filename": "legacy_api_wrap-1.5-py3-none-any.whl",
+    "sha256": "5a8ea50e3e3bcbcdec3447b77034fd0d32cb2cf4089db799238708e4d7e0098d"
+  },
+  {
+    "package": "llvmlite",
+    "version": "0.46.0",
+    "filename": "llvmlite-0.46.0-cp310-cp310-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+    "sha256": "b1f6595a35b7b39c3518b85a28bf18f45e075264e4b2dce3f0c2a4f232b4a910"
+  },
+  {
+    "package": "matplotlib",
+    "version": "3.10.8",
+    "filename": "matplotlib-3.10.8-cp310-cp310-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+    "sha256": "a48f2b74020919552ea25d222d5cc6af9ca3f4eb43a93e14d068457f545c2a17"
+  },
+  {
+    "package": "mpmath",
+    "version": "1.3.0",
+    "filename": "mpmath-1.3.0-py3-none-any.whl",
+    "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c"
+  },
+  {
+    "package": "natsort",
+    "version": "8.4.0",
+    "filename": "natsort-8.4.0-py3-none-any.whl",
+    "sha256": "4732914fb471f56b5cce04d7bae6f164a592c7712e1c85f9ef585e197299521c"
+  },
+  {
+    "package": "networkx",
+    "version": "3.4.2",
+    "filename": "networkx-3.4.2-py3-none-any.whl",
+    "sha256": "df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f"
+  },
+  {
+    "package": "numba",
+    "version": "0.63.1",
+    "filename": "numba-0.63.1-cp310-cp310-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+    "sha256": "f09eebf5650246ce2a4e9a8d38270e2d4b0b0ae978103bafb38ed7adc5ea906e"
+  },
+  {
+    "package": "numpy",
+    "version": "1.26.4",
+    "filename": "numpy-1.26.4-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+    "sha256": "d209d8969599b27ad20994c8e41936ee0964e6da07478d6c35016bc386b66ad4"
+  },
+  {
+    "package": "packaging",
+    "version": "25.0",
+    "filename": "packaging-25.0-py3-none-any.whl",
+    "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484"
+  },
+  {
+    "package": "pandas",
+    "version": "2.3.3",
+    "filename": "pandas-2.3.3-cp310-cp310-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+    "sha256": "5caf26f64126b6c7aec964f74266f435afef1c1b13da3b0636c7518a1fa3e2b1"
+  },
+  {
+    "package": "patsy",
+    "version": "1.0.2",
+    "filename": "patsy-1.0.2-py2.py3-none-any.whl",
+    "sha256": "37bfddbc58fcf0362febb5f54f10743f8b21dd2aa73dec7e7ef59d1b02ae668a"
+  },
+  {
+    "package": "pillow",
+    "version": "12.1.0",
+    "filename": "pillow-12.1.0-cp310-cp310-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+    "sha256": "f10c98f49227ed8383d28174ee95155a675c4ed7f85e2e573b04414f7e371bda"
+  },
+  {
+    "package": "pip",
+    "version": "25.3",
+    "filename": "pip-25.3-py3-none-any.whl",
+    "sha256": "9655943313a94722b7774661c21049070f6bbb0a1516bf02f7c8d5d9201514cd"
+  },
+  {
+    "package": "pynndescent",
+    "version": "0.6.0",
+    "filename": "pynndescent-0.6.0-py3-none-any.whl",
+    "sha256": "dc8c74844e4c7f5cbd1e0cd6909da86fdc789e6ff4997336e344779c3d5538ef"
+  },
+  {
+    "package": "pyparsing",
+    "version": "3.0.7",
+    "filename": "pyparsing-3.0.7-py3-none-any.whl",
+    "sha256": "a6c06a88f252e6c322f65faf8f418b16213b51bdfaece0524c1c1bc30c63c484"
+  },
+  {
+    "package": "python-dateutil",
+    "version": "2.8.2",
+    "filename": "python_dateutil-2.8.2-py2.py3-none-any.whl",
+    "sha256": "961d03dc3453ebbc59dbdea9e4e11c5651520a876d0f4db161e8674aae935da9"
+  },
+  {
+    "package": "pytz",
+    "version": "2025.2",
+    "filename": "pytz-2025.2-py2.py3-none-any.whl",
+    "sha256": "5ddf76296dd8c44c26eb8f4b6f35488f3ccbf6fbbd7adee0b7262d43f0ec2f00"
+  },
+  {
+    "package": "scanpy",
+    "version": "1.11.5",
+    "filename": "scanpy-1.11.5-py3-none-any.whl",
+    "sha256": "fcd383ddcf7acbf7c0ca232c25ad51b00aec9f8d2f7c8954b8c6ee0962257166"
+  },
+  {
+    "package": "scikit-learn",
+    "version": "1.7.2",
+    "filename": "scikit_learn-1.7.2-cp310-cp310-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+    "sha256": "4a847fea807e278f821a0406ca01e387f97653e284ecbd9750e3ee7c90347f18"
+  },
+  {
+    "package": "scipy",
+    "version": "1.15.3",
+    "filename": "scipy-1.15.3-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+    "sha256": "263961f658ce2165bbd7b99fa5135195c3a12d9bef045345016b8b50c315cb82"
+  },
+  {
+    "package": "seaborn",
+    "version": "0.13.2",
+    "filename": "seaborn-0.13.2-py3-none-any.whl",
+    "sha256": "636f8336facf092165e27924f223d3c62ca560b1f2bb5dff7ab7fad265361987"
+  },
+  {
+    "package": "session-info2",
+    "version": "0.3",
+    "filename": "session_info2-0.3-py3-none-any.whl",
+    "sha256": "95cbacef200cd7ff84e6010fdc957007c8692bd9517dc57e91ad2c8831e87d61"
+  },
+  {
+    "package": "six",
+    "version": "1.16.0",
+    "filename": "six-1.16.0-py2.py3-none-any.whl",
+    "sha256": "8abb2f1d86890a2dfb989f9a77cfcfd3e47c2a354b01111771326f8aa26e0254"
+  },
+  {
+    "package": "statsmodels",
+    "version": "0.14.6",
+    "filename": "statsmodels-0.14.6-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+    "sha256": "e93bd5d220f3cb6fc5fc1bffd5b094966cab8ee99f6c57c02e95710513d6ac3f"
+  },
+  {
+    "package": "sympy",
+    "version": "1.14.0",
+    "filename": "sympy-1.14.0-py3-none-any.whl",
+    "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+  },
+  {
+    "package": "threadpoolctl",
+    "version": "3.6.0",
+    "filename": "threadpoolctl-3.6.0-py3-none-any.whl",
+    "sha256": "43a0b8fd5a2928500110039e43a5eed8480b918967083ea48dc3ab9f13c4a7fb"
+  },
+  {
+    "package": "torch",
+    "version": "2.10.0+cpu",
+    "filename": "torch-2.10.0+cpu-cp310-cp310-manylinux_2_28_aarch64.whl",
+    "sha256": "d63ee6a80982fd73fe44bb70d97d2976e010312ff6db81d7bfb9167b06dd45b9"
+  },
+  {
+    "package": "tqdm",
+    "version": "4.67.1",
+    "filename": "tqdm-4.67.1-py3-none-any.whl",
+    "sha256": "26445eca388f82e72884e0d580d5464cd801a3ea01e63e5601bdff9ba6a48de2"
+  },
+  {
+    "package": "typing_extensions",
+    "version": "4.15.0",
+    "filename": "typing_extensions-4.15.0-py3-none-any.whl",
+    "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548"
+  },
+  {
+    "package": "tzdata",
+    "version": "2025.3",
+    "filename": "tzdata-2025.3-py2.py3-none-any.whl",
+    "sha256": "06a47e5700f3081aab02b2e513160914ff0694bce9947d6b76ebd6bf57cfc5d1"
+  },
+  {
+    "package": "umap-learn",
+    "version": "0.5.11",
+    "filename": "umap_learn-0.5.11-py3-none-any.whl",
+    "sha256": "cb17adbde9d544ba79481b3ab4d81ac222e940f3d9219307bea6044f869af3cc"
+  }
+]

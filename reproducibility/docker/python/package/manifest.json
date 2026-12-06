@@ -1,0 +1,191 @@
+[
+  {
+    "file": "inputs/latent_aligned.tsv",
+    "sha256": "8ac2ab6fd6ab34296928d97e62b3416e665efd6febf0222c36243c850aa5ec81",
+    "source_sha256": "8ac2ab6fd6ab34296928d97e62b3416e665efd6febf0222c36243c850aa5ec81",
+    "role": "paper aligned sample-by-32 matrix with label and split",
+    "source_artifact": "latent_all_stages_aligned.tsv"
+  },
+  {
+    "file": "inputs/latent_native.tsv",
+    "sha256": "b580cbddaf9c640728487791e18f782f947b70a8433e907f4a49f06a13ad3164",
+    "source_sha256": "b580cbddaf9c640728487791e18f782f947b70a8433e907f4a49f06a13ad3164",
+    "role": "paper native VAE matrix for inverse-coordinate verification",
+    "source_artifact": "latent_all_stages.tsv"
+  },
+  {
+    "file": "inputs/genes.txt",
+    "sha256": "d28894f461b7b15a7c6a1a624b5fc3cf73dba6fc426426ab8829c7f28215f9b5",
+    "source_sha256": "d28894f461b7b15a7c6a1a624b5fc3cf73dba6fc426426ab8829c7f28215f9b5",
+    "role": "ordered decoder output genes",
+    "source_artifact": "model_genes.txt"
+  },
+  {
+    "file": "inputs/rotation_normal_GTEX.npy",
+    "sha256": "ca0fac673ca8908d7645554d91bc2fe8cab57715824af6e2da88b683a1e93fbb",
+    "source_sha256": "ca0fac673ca8908d7645554d91bc2fe8cab57715824af6e2da88b683a1e93fbb",
+    "role": "orthogonal native-to-aligned transform; decoder uses transpose",
+    "source_artifact": "rotation_normal_GTEX.npy"
+  },
+  {
+    "file": "inputs/rotation_normal_TCGA.npy",
+    "sha256": "836baeda64e6cd1cfbbd9dc4f60abcee5ce36bba20589c678914a72518d5ea85",
+    "source_sha256": "836baeda64e6cd1cfbbd9dc4f60abcee5ce36bba20589c678914a72518d5ea85",
+    "role": "orthogonal native-to-aligned transform; decoder uses transpose",
+    "source_artifact": "rotation_normal_TCGA.npy"
+  },
+  {
+    "file": "inputs/rotation_Stage_I.npy",
+    "sha256": "605a2127e17bd2e2655f44f92f422aac8b0ff99e8bb032c481035bc852d2b9de",
+    "source_sha256": "605a2127e17bd2e2655f44f92f422aac8b0ff99e8bb032c481035bc852d2b9de",
+    "role": "orthogonal native-to-aligned transform; decoder uses transpose",
+    "source_artifact": "rotation_Stage_I.npy"
+  },
+  {
+    "file": "inputs/rotation_Stage_II.npy",
+    "sha256": "5aca126b89f01086356e4daacd8ab84a69e79c4de274973c2fbf9317bbe6ef2b",
+    "source_sha256": "5aca126b89f01086356e4daacd8ab84a69e79c4de274973c2fbf9317bbe6ef2b",
+    "role": "orthogonal native-to-aligned transform; decoder uses transpose",
+    "source_artifact": "rotation_Stage_II.npy"
+  },
+  {
+    "file": "inputs/rotation_Stage_III.npy",
+    "sha256": "ef708e4495d06db7624febe0ea63df6c4981156d2d25b5916d25214370b99d73",
+    "source_sha256": "ef708e4495d06db7624febe0ea63df6c4981156d2d25b5916d25214370b99d73",
+    "role": "orthogonal native-to-aligned transform; decoder uses transpose",
+    "source_artifact": "rotation_Stage_III.npy"
+  },
+  {
+    "file": "reference/paper_mean_abs_ig.npy",
+    "sha256": "4bf1dcb6988e6edc9e149354a4a0d9ec08e023eccd1582774294fda0afe63e03",
+    "source_sha256": "4bf1dcb6988e6edc9e149354a4a0d9ec08e023eccd1582774294fda0afe63e03",
+    "role": "verification only, never used as computed attribution",
+    "source_artifact": "ig_average_aligned_observed.npy"
+  },
+  {
+    "file": "reference/paper_gene_entries.csv",
+    "sha256": "d971908afe30475155a6b7c3da918f76e32eae0621630270ca139a9750d1d261",
+    "source_sha256": "d971908afe30475155a6b7c3da918f76e32eae0621630270ca139a9750d1d261",
+    "role": "verification only: current paper Table S1 entries",
+    "source_artifact": "Gene_Entries_Before_Deduplication.csv"
+  },
+  {
+    "file": "reference/paper_pseudotime.tsv",
+    "sha256": "48b1b944e50f6b941e37edb8ebed975cb6999b9d892a8da0fc0e2b4f46e6618e",
+    "source_sha256": "48b1b944e50f6b941e37edb8ebed975cb6999b9d892a8da0fc0e2b4f46e6618e",
+    "role": "verification only",
+    "source_artifact": "latent_all_stages_aligned_supervised_pseudotime.tsv"
+  },
+  {
+    "file": "inputs/decoder_normal_GTEX.pth",
+    "sha256": "863e00018ae397e4339d1f8a522d7b156a79508c0509ed2064eb0c14b7189584",
+    "source_sha256": "91f412ef022827525d6e43ec3141e5547378e3ac93bfa77406697afb7528580e",
+    "role": "decoder-only state_dict; encoder deliberately omitted",
+    "source_artifact": "best_vae.pth"
+  },
+  {
+    "file": "inputs/decoder_normal_TCGA.pth",
+    "sha256": "c13669c32b2b18c883ff970db92bea0f2cbf8719f99275c0c8f5437c75657650",
+    "source_sha256": "b895c5881e0c0524d97b66194e0940987e88316e012a26666a13b6a6b523bf2d",
+    "role": "decoder-only state_dict; encoder deliberately omitted",
+    "source_artifact": "best_vae.pth"
+  },
+  {
+    "file": "inputs/decoder_Stage_I.pth",
+    "sha256": "a362bddbddbe281d73d8ed841267cc7388f08bf0d3e78fffeafd636f5c895510",
+    "source_sha256": "c777a8eb24e7838d67dbd66cb1b5deef7539bd687f753c2debbe44577a9f978a",
+    "role": "decoder-only state_dict; encoder deliberately omitted",
+    "source_artifact": "best_vae.pth"
+  },
+  {
+    "file": "inputs/decoder_Stage_II.pth",
+    "sha256": "2b3f1c0fe259ea08742bd865da5d9285f3b922c4193485553667cd4c8b1d2446",
+    "source_sha256": "d0079356e4ecb6a4ae1e7f503cff417f187fcceb0fbbd6e936e68c1960b3129f",
+    "role": "decoder-only state_dict; encoder deliberately omitted",
+    "source_artifact": "best_vae.pth"
+  },
+  {
+    "file": "inputs/decoder_Stage_III.pth",
+    "sha256": "d4f9575ff348757701f2a45b21c356dd4a627ee5798e8592a4d85ba9f3f51a17",
+    "source_sha256": "838428b9249ba868a10e05d1d74819797d27746b2e94947f0bcef7c83f260c1d",
+    "role": "decoder-only state_dict; encoder deliberately omitted",
+    "source_artifact": "best_vae.pth"
+  },
+  {
+    "file": "inputs/informer_normal_GTEX_to_normal_TCGA.pt",
+    "sha256": "fe676d01fc6ec73c5d643729fcdb457e942485b8ed9f949647b4a6f012da2e61",
+    "source_sha256": "061cc9d928317fc517814f688b5af0a5e613d8b178d3b6d6e9a8b2c086f7c712",
+    "role": "paper aligned-latent Informer checkpoint exported as self-contained TorchScript; no retraining",
+    "source_artifact": "informer_normal_GTEX_to_normal_TCGA.pth"
+  },
+  {
+    "file": "inputs/scaler_normal_GTEX_to_normal_TCGA.npz",
+    "sha256": "c85492fb610517838b0b9ab184d8c8952bba9d745e648bdc42e19da3ab9e4627",
+    "source_sha256": "9920503677173d7a6c55283cb6b4298aab997ceb5f1f31a4bf9d8f8ea08acf85",
+    "role": "original training-fitted StandardScaler arrays; no refitting",
+    "source_artifact": "scaler_normal_GTEX_to_normal_TCGA.pkl"
+  },
+  {
+    "file": "inputs/informer_normal_GTEX_to_Stage_I.pt",
+    "sha256": "2e926bda6cf33782c11feb22b0bfa7f880176b01d40da8cb9fa9bbc451b4a9b7",
+    "source_sha256": "cbdd29d4aca7500165316b72e91e3d290d8162de991f0eed013c47c92cb13b8d",
+    "role": "paper aligned-latent Informer checkpoint exported as self-contained TorchScript; no retraining",
+    "source_artifact": "informer_normal_GTEX_to_Stage_I.pth"
+  },
+  {
+    "file": "inputs/scaler_normal_GTEX_to_Stage_I.npz",
+    "sha256": "fee050614fbd351bffd2c86e59f2ac27e2c2bc3d5cb5993019065dea2ffb668d",
+    "source_sha256": "0d38493bfa612bc5ee55bd2b40435004413ee94be9fb7816a5e7d7d1172f0f97",
+    "role": "original training-fitted StandardScaler arrays; no refitting",
+    "source_artifact": "scaler_normal_GTEX_to_Stage_I.pkl"
+  },
+  {
+    "file": "inputs/informer_normal_TCGA_to_Stage_I.pt",
+    "sha256": "8ab1606f73f35515fc092cdfe2734aee4ee8ac00e43f70bf5df0b448068c19e8",
+    "source_sha256": "6791e16a35e88a9e82866b62d4964fc395966ad7b84828e231b342ad3737fdec",
+    "role": "paper aligned-latent Informer checkpoint exported as self-contained TorchScript; no retraining",
+    "source_artifact": "informer_normal_TCGA_to_Stage_I.pth"
+  },
+  {
+    "file": "inputs/scaler_normal_TCGA_to_Stage_I.npz",
+    "sha256": "5b1229dba1a1e24a405234b8941b8932e85ee207cf5b3a429e4c5e0b09ff4a84",
+    "source_sha256": "f3ec8a1a65454ad99322b21600dc50a5fdb31eabc584484629bf228dbe8f9e07",
+    "role": "original training-fitted StandardScaler arrays; no refitting",
+    "source_artifact": "scaler_normal_TCGA_to_Stage_I.pkl"
+  },
+  {
+    "file": "inputs/informer_Stage_I_to_Stage_II.pt",
+    "sha256": "2ecc98fdc0020663562bca0466d8724f771db34ed8e99e3b545fd083da4220b4",
+    "source_sha256": "b671737022d6786dfe017260d4f925d601602955ec0395511d5a53260189af5a",
+    "role": "paper aligned-latent Informer checkpoint exported as self-contained TorchScript; no retraining",
+    "source_artifact": "informer_Stage_I_to_Stage_II.pth"
+  },
+  {
+    "file": "inputs/scaler_Stage_I_to_Stage_II.npz",
+    "sha256": "15054b568b9172ad9ecf02859868b0aad732bb74888a9941e113f5c1426bba23",
+    "source_sha256": "a779c7ccac623e2e5ece19dcc78ab2b139150c895a1d8c5b2e79b65a52d97e74",
+    "role": "original training-fitted StandardScaler arrays; no refitting",
+    "source_artifact": "scaler_Stage_I_to_Stage_II.pkl"
+  },
+  {
+    "file": "inputs/informer_Stage_II_to_Stage_III.pt",
+    "sha256": "5fe9f4d7268757015b9c5e720e91798a68b99dbacf8b19f821869b9a9896de29",
+    "source_sha256": "2b8fe1ad9a9d48ba38aef29275658dc30aeccd99da4a83f6e830792226b788b6",
+    "role": "paper aligned-latent Informer checkpoint exported as self-contained TorchScript; no retraining",
+    "source_artifact": "informer_Stage_II_to_Stage_III.pth"
+  },
+  {
+    "file": "inputs/scaler_Stage_II_to_Stage_III.npz",
+    "sha256": "226f9cc15b6b0ea70603a54866697250923917bac8ba8364af64d50d743779f0",
+    "source_sha256": "f0d1bbbee87e3804ca792d26a7afd295153562726d566f67f9eee346cbc9356c",
+    "role": "original training-fitted StandardScaler arrays; no refitting",
+    "source_artifact": "scaler_Stage_II_to_Stage_III.pkl"
+  },
+  {
+    "file": "reference/paper_dimension_scores.csv",
+    "sha256": "8a80985253e231814e4a82fdb9ebc6ba71301a82cc7f992a58488e50647ab1b2",
+    "source_sha256": "147f48ad8dd8083f3558574cee7ee19b355c038ce49e60ad06460bbd9bf6ff44",
+    "role": "verification-only dimension scores",
+    "source_artifact": "dimension_scores.csv"
+  }
+]

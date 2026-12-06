@@ -1,0 +1,8 @@
+{
+  "all_gene_keys_match": true,
+  "all_DEG_sets_match": true,
+  "all_BRAID_DEG_sets_match": true,
+  "all_curation_and_summary_tables_match": true,
+  "S4_gene_keys_match": true,
+  "all_numerical_values_bitwise_equal": false
+}

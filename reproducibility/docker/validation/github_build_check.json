@@ -1,0 +1,12 @@
+[
+  {
+    "workflow": "python",
+    "same_rootfs_layers": true,
+    "same_runtime_config": true
+  },
+  {
+    "workflow": "r",
+    "same_rootfs_layers": true,
+    "same_runtime_config": true
+  }
+]

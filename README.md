@@ -11,6 +11,20 @@ verified reproduction of every manuscript result from the Figshare source**:
 see [data provenance and outstanding gaps](docs/DATA.md) and
 [verification status](docs/REPRODUCIBILITY.md). No full retraining is claimed by this release.
 
+## Verified container reproduction
+
+The [Docker reproduction guide](reproducibility/docker/README.md) provides separate
+Python and R Dockerfiles, immutable base-image digests, complete dependency locks,
+input preparation, execution commands, and verification results. The verified
+Python route recomputes the current patient-based IG selections from saved latent
+matrices and trained weights; the R route reruns the curated 1,123-sample DESeq2
+analysis. See the [validation summary](reproducibility/docker/VALIDATION.md) for
+agreement with the reference results and cross-platform numerical/UMAP differences.
+The required data and trained weights are supplied separately in the existing
+manuscript companion archives, not in this repository. This route does not claim
+complete raw-expression-to-VAE retraining; the historical training instructions
+below describe a separate execution path.
+
 ## 1. Install
 
 Use Python 3.10 or 3.11, with this repository as the working directory.

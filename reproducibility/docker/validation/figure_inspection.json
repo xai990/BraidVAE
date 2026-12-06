@@ -1,0 +1,9 @@
+{
+  "inspected": [
+    "aligned_latent.png",
+    "pseudotime.png",
+    "dimension_importance.png",
+    "gene_attribution_heatmap.png"
+  ],
+  "result": "All four generated figures rendered; labels, legends, axes and heatmap rows visible without clipping. Original manuscript figures were not replaced."
+}

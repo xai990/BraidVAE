@@ -1,0 +1,26 @@
+[
+  {
+    "workflow": "python",
+    "tag": "braid-python:frozen-latent-20261206",
+    "image_id": "sha256:778edbc307fbca4fcddc6776bf7e6a5d4c5b03ce4fafa2916709c2ce3b05b9ae",
+    "architecture": "arm64",
+    "os": "linux",
+    "repo_digests": [
+      "braid-python@sha256:778edbc307fbca4fcddc6776bf7e6a5d4c5b03ce4fafa2916709c2ce3b05b9ae"
+    ],
+    "created": "2026-12-06T08:52:17.084960552-06:00",
+    "size_bytes": 851953596
+  },
+  {
+    "workflow": "r",
+    "tag": "braid-deseq2:curated1123-20261206",
+    "image_id": "sha256:007ceb42058a6488cf48f91826b7d7d46abab95e4dfb07a092bc088944e15508",
+    "architecture": "arm64",
+    "os": "linux",
+    "repo_digests": [
+      "braid-deseq2@sha256:007ceb42058a6488cf48f91826b7d7d46abab95e4dfb07a092bc088944e15508"
+    ],
+    "created": "2026-12-06T08:57:24.299528163-06:00",
+    "size_bytes": 516067419
+  }
+]

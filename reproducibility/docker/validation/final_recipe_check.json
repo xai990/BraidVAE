@@ -1,0 +1,12 @@
+[
+  {
+    "image": "braid-python:frozen-latent-20261206",
+    "same_rootfs_layers": true,
+    "same_runtime_config": true
+  },
+  {
+    "image": "braid-deseq2:curated1123-20261206",
+    "same_rootfs_layers": true,
+    "same_runtime_config": true
+  }
+]

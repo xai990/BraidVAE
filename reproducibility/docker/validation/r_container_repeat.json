@@ -1,0 +1,181 @@
+{
+  "scope": "Two independent processes using the identical Linux ARM64 R image and single-thread settings",
+  "all_tables_equal": true,
+  "all_uncompressed_bytes_equal": true,
+  "tables": [
+    {
+      "file": "DESeq2_all_genes.csv.gz",
+      "rows": 80603,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "DESeq2_summary.csv",
+      "rows": 5,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "BRAID_gene_results.csv",
+      "rows": 3977,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "sample_crosswalk_all_1138.csv",
+      "rows": 1138,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "sample_manifest_1123.csv",
+      "rows": 1123,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "excluded_records_15.csv",
+      "rows": 15,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "raw_duplicate_count_columns.csv",
+      "rows": 19,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "cohort_counts.csv",
+      "rows": 5,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "fixed_BRAID_gene_lists.csv",
+      "rows": 3977,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/Stage_II_to_Stage_III.csv",
+      "rows": 16232,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/Stage_II_to_Stage_III_filter.csv",
+      "rows": 20242,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/Stage_II_to_Stage_III_fit_diagnostics.csv",
+      "rows": 16232,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/Stage_II_to_Stage_III_samples.csv",
+      "rows": 768,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/Stage_I_to_Stage_II.csv",
+      "rows": 16486,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/Stage_I_to_Stage_II_filter.csv",
+      "rows": 20242,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/Stage_I_to_Stage_II_fit_diagnostics.csv",
+      "rows": 16486,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/Stage_I_to_Stage_II_samples.csv",
+      "rows": 706,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/normal_GTEX_to_Stage_I.csv",
+      "rows": 16033,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/normal_GTEX_to_Stage_I_filter.csv",
+      "rows": 20242,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/normal_GTEX_to_Stage_I_fit_diagnostics.csv",
+      "rows": 16033,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/normal_GTEX_to_Stage_I_samples.csv",
+      "rows": 246,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/normal_GTEX_to_normal_TCGA.csv",
+      "rows": 15834,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/normal_GTEX_to_normal_TCGA_filter.csv",
+      "rows": 20242,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/normal_GTEX_to_normal_TCGA_fit_diagnostics.csv",
+      "rows": 15834,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/normal_GTEX_to_normal_TCGA_samples.csv",
+      "rows": 198,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/normal_TCGA_to_Stage_I.csv",
+      "rows": 16018,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/normal_TCGA_to_Stage_I_filter.csv",
+      "rows": 20242,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/normal_TCGA_to_Stage_I_fit_diagnostics.csv",
+      "rows": 16018,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    },
+    {
+      "file": "contrasts/normal_TCGA_to_Stage_I_samples.csv",
+      "rows": 266,
+      "equal": true,
+      "uncompressed_bytes_equal": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "shape": [
+    1138,
+    2
+  ],
+  "exact_equal": false,
+  "max_abs_difference": 23.15812110900879,
+  "rmse": 11.991948127746582,
+  "procrustes_disparity": 0.0867011515554875,
+  "pairwise_distance_spearman": 0.9326050867273513,
+  "mean_15_neighbor_overlap": 0.6534856473345051,
+  "interpretation": "Raw coordinates differ across operating systems. Procrustes is used only to compare geometry, not to modify either output. UMAP is visualization-only in this entry point."
+}
