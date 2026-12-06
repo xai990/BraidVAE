@@ -33,6 +33,9 @@ sample-level data, model weights, dependency binaries, or built image archives.
 The complete verification results and their scope are described in
 [VALIDATION.md](VALIDATION.md). Installed package manifests and machine-readable
 comparisons are in [validation/](validation/).
+The forward/inverse coordinate convention, its implementation inside decoder
+differentiation, and the checks performed on each run are detailed in
+[ALIGNMENT.md](ALIGNMENT.md).
 
 ## 1. Prepare the build contexts
 

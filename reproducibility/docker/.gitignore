@@ -25,3 +25,5 @@ __pycache__/
 !validation/r_environment/r-installed-packages.csv
 !validation/python_environment/system-packages.tsv
 !validation/r_environment/system-packages.tsv
+!validation/coordinate_checks.csv
+!validation/captum_checks.csv

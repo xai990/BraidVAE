@@ -1,4 +1,11 @@
 """
+Historical analysis only; not the current paper's reproduction entry point.
+This script attributes native decoder coordinates without inverse alignment.
+For the corrected patient-based aligned-coordinate IG calculation, use
+reproducibility/docker/python/package/reproduce.py and follow
+reproducibility/docker/README.md. The corrected entry point includes R.T inside
+the differentiated decoder and checks the saved coordinate mapping on each run.
+
 Analyze Cascaded Informer Models to Identify Significant Latent Dimensions
 and Trace Back to Important Genes
 

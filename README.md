@@ -65,7 +65,14 @@ Exact recovery of historical model inputs from source has not been fully verifie
 Clinical stage labels and the historical split cannot be recovered from the
 expression download alone. These normalized data are not raw counts for DESeq2.
 
-## 3. Execute the analysis
+## 3. Historical training and analysis commands
+
+The commands in this section are retained for the historical workflow. They do
+**not** reproduce the current paper's patient-based IG candidate lists. In
+particular, `analyze_cascaded_genes_aligned.py` uses native-coordinate attribution
+without the inverse alignment required for interpreting selected aligned axes.
+For the current results, use the [verified reproduction entry point](reproducibility/docker/README.md)
+and its [alignment and decoder checks](reproducibility/docker/ALIGNMENT.md).
 
 Print commands without training:
 
@@ -135,7 +142,7 @@ alternative training routes; any auxiliary loss weights there require reassessme
   Kneedle, so the documented manuscript-oriented command explicitly selects
   `elbow` with sensitivity 3. This discrepancy is recorded, not silently erased.
 
-## 4. Figures and outputs
+## 4. Historical figures and outputs
 
 | Analysis / figure | Entry point | Main output |
 |---|---|---|
@@ -174,8 +181,12 @@ The original `test` split is used for VAE early stopping. Alignment uses the coh
 jointly. Thus these outputs must not be described as a wholly untouched external test.
 Stage labels determine group-specific model assignment; visual separation alone is
 not evidence of universally superior representations. IG scores are decoder model
-associations, not causal gene effects. Coordinate consistency between aligned latent
-selection and native decoder coordinates remains unaudited in this historical code.
+associations, not causal gene effects. The historical attribution command above
+does not implement the corrected aligned-coordinate mapping. The current
+[`reproduce.py`](reproducibility/docker/python/package/reproduce.py) instead
+differentiates through `decoder(u @ R.T)` and checks the saved coordinates and
+sampled IG calculations on every normal execution. See the
+[alignment verification record](reproducibility/docker/ALIGNMENT.md).
 
 Code: MIT (LICENSE). Downloaded Figshare expression data: CC BY 4.0 with the
 attribution above. No expression data are bundled here. The Informer submodule retains its own license. Cite the Figshare
