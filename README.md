@@ -9,11 +9,11 @@ and preparation of the historical expression inputs.
 
 ## Reproduce the paper gene lists
 
-`reproduce.py` retrains five seed-0 MLPs on the archived VAE representations,
-recomputes Integrated Gradients from the five VAE checkpoints in this repository,
-and compares every gene and gene–dimension entry with the paper. The
-[MLP reproduction guide](reproducibility/mlp/README.md) describes the required
-local input bundle, installation, and the single execution command.
+`reproduce.py` retrains five seed-0 MLPs on the bundled VAE representations,
+recomputes Integrated Gradients from the five saved VAE checkpoints, and
+compares every gene and gene–dimension entry with the paper. The
+[MLP reproduction guide](reproducibility/mlp/README.md) gives the setup and
+execution commands for a fresh clone.
 
 ## Verified container reproduction
 

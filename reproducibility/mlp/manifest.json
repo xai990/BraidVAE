@@ -1,0 +1,106 @@
+[
+  {
+    "file": "inputs/genes.txt",
+    "sha256": "d28894f461b7b15a7c6a1a624b5fc3cf73dba6fc426426ab8829c7f28215f9b5"
+  },
+  {
+    "file": "inputs/latent_aligned.tsv",
+    "sha256": "fa71f89f85630f0bb5178e6a182495e5648f42de250784856093e01d3024555b"
+  },
+  {
+    "file": "inputs/latent_native.tsv",
+    "sha256": "a8127c607e68c5ba53b50be55319fb6c17f96aef143eb84dc318b25ad9154fb9"
+  },
+  {
+    "file": "inputs/rotation_Stage_I.npy",
+    "sha256": "605a2127e17bd2e2655f44f92f422aac8b0ff99e8bb032c481035bc852d2b9de"
+  },
+  {
+    "file": "inputs/rotation_Stage_II.npy",
+    "sha256": "5aca126b89f01086356e4daacd8ab84a69e79c4de274973c2fbf9317bbe6ef2b"
+  },
+  {
+    "file": "inputs/rotation_Stage_III.npy",
+    "sha256": "ef708e4495d06db7624febe0ea63df6c4981156d2d25b5916d25214370b99d73"
+  },
+  {
+    "file": "inputs/rotation_normal_GTEX.npy",
+    "sha256": "ca0fac673ca8908d7645554d91bc2fe8cab57715824af6e2da88b683a1e93fbb"
+  },
+  {
+    "file": "inputs/rotation_normal_TCGA.npy",
+    "sha256": "836baeda64e6cd1cfbbd9dc4f60abcee5ce36bba20589c678914a72518d5ea85"
+  },
+  {
+    "file": "inputs/scaler_Stage_II_to_Stage_III.npz",
+    "sha256": "226f9cc15b6b0ea70603a54866697250923917bac8ba8364af64d50d743779f0"
+  },
+  {
+    "file": "inputs/scaler_Stage_I_to_Stage_II.npz",
+    "sha256": "15054b568b9172ad9ecf02859868b0aad732bb74888a9941e113f5c1426bba23"
+  },
+  {
+    "file": "inputs/scaler_normal_GTEX_to_Stage_I.npz",
+    "sha256": "fee050614fbd351bffd2c86e59f2ac27e2c2bc3d5cb5993019065dea2ffb668d"
+  },
+  {
+    "file": "inputs/scaler_normal_GTEX_to_normal_TCGA.npz",
+    "sha256": "c85492fb610517838b0b9ab184d8c8952bba9d745e648bdc42e19da3ab9e4627"
+  },
+  {
+    "file": "inputs/scaler_normal_TCGA_to_Stage_I.npz",
+    "sha256": "5b1229dba1a1e24a405234b8941b8932e85ee207cf5b3a429e4c5e0b09ff4a84"
+  },
+  {
+    "file": "inputs/vae_Stage_I.pth",
+    "sha256": "c777a8eb24e7838d67dbd66cb1b5deef7539bd687f753c2debbe44577a9f978a"
+  },
+  {
+    "file": "inputs/vae_Stage_II.pth",
+    "sha256": "d0079356e4ecb6a4ae1e7f503cff417f187fcceb0fbbd6e936e68c1960b3129f"
+  },
+  {
+    "file": "inputs/vae_Stage_III.pth",
+    "sha256": "838428b9249ba868a10e05d1d74819797d27746b2e94947f0bcef7c83f260c1d"
+  },
+  {
+    "file": "inputs/vae_normal_GTEX.pth",
+    "sha256": "91f412ef022827525d6e43ec3141e5547378e3ac93bfa77406697afb7528580e"
+  },
+  {
+    "file": "inputs/vae_normal_TCGA.pth",
+    "sha256": "b895c5881e0c0524d97b66194e0940987e88316e012a26666a13b6a6b523bf2d"
+  },
+  {
+    "file": "reference/Stage_II_to_Stage_III_seed0.pth",
+    "sha256": "4ebf48640979394d683c73de47656ad49537ba008c01239d2fc9238b8d277e24"
+  },
+  {
+    "file": "reference/Stage_I_to_Stage_II_seed0.pth",
+    "sha256": "cb0bb20d4f5a9a4bde7865d25f786b06b775e8e957c4bd9879f1a3aad8f6df83"
+  },
+  {
+    "file": "reference/normal_GTEX_to_Stage_I_seed0.pth",
+    "sha256": "72766782f345b980488bf851c9c8f55d66b1f21b29c3d7e60c02f3a84806711b"
+  },
+  {
+    "file": "reference/normal_GTEX_to_normal_TCGA_seed0.pth",
+    "sha256": "e4978d58c13d1cc760075ce99e77b7f9da3eb0f0bf1533adb46646ef8c9765ba"
+  },
+  {
+    "file": "reference/normal_TCGA_to_Stage_I_seed0.pth",
+    "sha256": "e73c7d3f01a4b1f3313aff93f8c4ee2ff9f49889a8a11080549b8db638e2b8ca"
+  },
+  {
+    "file": "reference/paper_gene_entries.csv",
+    "sha256": "d971908afe30475155a6b7c3da918f76e32eae0621630270ca139a9750d1d261"
+  },
+  {
+    "file": "reference/paper_gene_lists.csv",
+    "sha256": "e5c23574292e8c9eba7eeac485ea5351d2c4497e8c988cc8cc5fca65c9bcdad3"
+  },
+  {
+    "file": "reference/paper_mean_abs_ig.npy",
+    "sha256": "4bf1dcb6988e6edc9e149354a4a0d9ec08e023eccd1582774294fda0afe63e03"
+  }
+]

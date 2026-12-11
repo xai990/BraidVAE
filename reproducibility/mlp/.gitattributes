@@ -1,0 +1,3 @@
+# Keep the manifest-pinned bytes identical across checkouts.
+inputs/** -text
+reference/** -text whitespace=cr-at-eol

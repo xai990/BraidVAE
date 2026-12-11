@@ -29,8 +29,8 @@ values or the model-input snapshot to DESeq2 as raw counts.
 
 For the expression-input workflow, download expression data using the command
 above and supply the metadata below. The [MLP gene-list workflow](../reproducibility/mlp/README.md)
-uses separately supplied local latent representations and the VAE checkpoints
-in this repository.
+uses the de-identified latent representations and VAE checkpoints bundled in
+this repository.
 
 - A tab-separated manifest with header `sample_id`, `label`, `split` (in that
   order). IDs must match full sample column names in the source files. Supported

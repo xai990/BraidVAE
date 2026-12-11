@@ -1,30 +1,28 @@
 # Reproduce the BRAID-VAE gene lists with seed-0 MLPs
 
-This CPU workflow uses archived native and aligned VAE representations, the
-five VAE checkpoints, saved rotations, and the historical 759/379 split. The
-five complete VAE checkpoints are in `inputs/`. Supply the local input bundle
-containing the remaining matrices, scalers, ordered genes, verification
-references, and checksums.
-
-From the repository root:
+This CPU workflow uses the bundled native and aligned VAE representations, five
+VAE checkpoints, saved rotations and scalers, and the historical 759/379 split.
+The latent matrices use sequential sample IDs and preserve the original row order,
+group labels, split assignments, and numeric values. `manifest.json` pins the
+inputs and verification references by SHA-256.
 
 ```sh
-unzip /path/to/mlp_local_inputs.zip -d .
+git clone https://github.com/xai990/BraidVAE.git
+cd BraidVAE
 python3.10 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r reproducibility/mlp/requirements.txt
 python reproduce.py
 ```
 
-The local archive extracts alongside the published checkpoints under
-`reproducibility/mlp/`. To use a complete asset directory elsewhere, pass
-`--assets PATH`. The default output directory is `results/mlp_reproduction`.
-Use `--outdir PATH` for a separate empty directory.
+The default output directory is `results/mlp_reproduction`. Use
+`--outdir PATH` for a separate empty directory, or `--assets PATH`
+to use a complete asset directory elsewhere.
 
 Each transition MLP is initialized with seed 0 and trained for 1,000 full-batch
 Adam epochs (learning rate 0.001, weight decay 0.0001) on standardized
 five-neighbor training target centroids. The saved seed-0 checkpoints in the
-local bundle serve as verification references. Seed 0 was selected retrospectively
+reference directory serve as verification references. Seed 0 was selected retrospectively
 from the three evaluated MLP runs to match the paper's gene lists.
 
 The script scores dimensions with the trained MLP and the original single-nearest
