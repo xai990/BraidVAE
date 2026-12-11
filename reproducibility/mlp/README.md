@@ -1,4 +1,7 @@
-# Reproduce the BRAID-VAE gene lists with seed-0 MLPs
+# Historical seed-0 MLP reproduction
+
+For the current manuscript, use the [1-SE Ridge workflow](../ridge_1se/README.md).
+The saved VAE inputs in this directory are shared by both workflows.
 
 This CPU workflow uses the bundled native and aligned VAE representations, five
 VAE checkpoints, saved rotations and scalers, and the historical 759/379 split.
@@ -9,6 +12,7 @@ inputs and verification references by SHA-256.
 ```sh
 git clone https://github.com/xai990/BraidVAE.git
 cd BraidVAE
+git checkout c5e0b937d5f42025348d4b0db75f653b1218f333
 python3.10 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r reproducibility/mlp/requirements.txt

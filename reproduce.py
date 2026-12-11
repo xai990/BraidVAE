@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train the seed-0 MLPs and reproduce the five BRAID-VAE gene lists on CPU."""
+"""Fit 1-SE Ridge predictors and reproduce the five BRAID-VAE gene lists on CPU."""
 
 from __future__ import annotations
 
@@ -13,9 +13,14 @@ import sys
 import time
 from itertools import zip_longest
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = ROOT / "reproducibility" / "mlp"
+ASSET_PATH = Path("reproducibility") / "ridge_1se"
+ASSETS = ROOT / ASSET_PATH
+REPOSITORY_ASSETS = ROOT / "reproducibility" / "mlp"
+COMPANION_ARCHIVE = ROOT / "SupplementalData" / "BRAID_VAE_Ridge_1SE_reproduction.zip"
 GROUPS = ("normal_GTEX", "normal_TCGA", "Stage_I", "Stage_II", "Stage_III")
 NAMES = dict(zip(GROUPS, ("GTEx normal", "TCGA normal", "Stage I", "Stage II", "Stage III")))
 PAIRS = (("normal_GTEX", "normal_TCGA"), ("normal_GTEX", "Stage_I"),
@@ -38,10 +43,12 @@ if __name__ == "__main__":
 
 import numpy as np
 import pandas as pd
+import sklearn
 import torch
 from captum.attr import IntegratedGradients
 from captum.attr._utils.approximation_methods import approximation_parameters
 from scipy.spatial.distance import cdist
+from sklearn.linear_model import Ridge, RidgeCV
 from torch import nn
 
 
@@ -69,36 +76,45 @@ def scale(values: np.ndarray, mean: np.ndarray, std: np.ndarray, *, inverse: boo
 
 
 def fit_and_score(latent: pd.DataFrame, assets: Path, output: Path) -> tuple[pd.DataFrame, list[dict]]:
-    # The historical MLP runs use one CPU thread, a fresh seed 0 per transition,
-    # and Adam training against standardized five-neighbor training centroids.
-    torch.set_num_threads(1)
+    grid = np.logspace(-3, 4, 57)
     model_rows, score_rows = [], []
     for source, target in PAIRS:
         name = f"{source}_to_{target}"
         with np.load(assets / "inputs" / f"scaler_{name}.npz") as saved:
             mean, std = saved["mean"], saved["scale"]
-        train = latent.loc[latent["split"].eq("train")]
-        xs, ys = [
-            scale(train.loc[train["label"].eq(group), DIMENSIONS].to_numpy(), mean, std)
-            .astype(np.float32).astype(np.float64)
-            for group in (source, target)
-        ]
-        neighbors = np.argsort(cdist(xs, ys), axis=1, kind="stable")[:, :5]
-        x = torch.tensor(xs, dtype=torch.float32)
-        y = torch.tensor(ys[neighbors].mean(axis=1), dtype=torch.float32)
-        torch.manual_seed(0)
-        net = nn.Sequential(nn.Linear(32, 64), nn.ReLU(), nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 32))
-        optimizer = torch.optim.Adam(net.parameters(), lr=0.001, weight_decay=0.0001)
-        for _ in range(1000):
-            optimizer.zero_grad()
-            loss = ((net(x) - y) ** 2).mean()
-            loss.backward()
-            optimizer.step()
-        torch.save(net.state_dict(), output / f"mlp_{name}_seed0.pth")
-        net.eval()
+        def split_targets(split: str) -> tuple[np.ndarray, np.ndarray]:
+            subset = latent.loc[latent["split"].eq(split)]
+            xs, ys = [
+                scale(subset.loc[subset["label"].eq(group), DIMENSIONS].to_numpy(), mean, std)
+                .astype(np.float32).astype(np.float64)
+                for group in (source, target)
+            ]
+            neighbors = np.argsort(cdist(xs, ys), axis=1, kind="stable")[:, :5]
+            return xs, ys[neighbors]
 
-        # Paper dimension scoring differs from MLP training: use full-cohort
-        # means and the first <=100 raw source rows with one raw nearest target.
+        x_train, train_targets = split_targets("train")
+        centroids = train_targets.mean(axis=1)
+        cv = RidgeCV(alphas=grid, store_cv_results=True).fit(x_train, centroids)
+        # Each left-out training source contributes its mean over 32 outputs.
+        per_source = cv.cv_results_.mean(axis=1)
+        mean_error = per_source.mean(axis=0)
+        best = int(np.argmin(mean_error))
+        standard_error = float(per_source[:, best].std(ddof=1) / np.sqrt(len(x_train)))
+        upper_bound = mean_error[best] + standard_error
+        alpha = float(grid[mean_error <= upper_bound][-1])
+        model = Ridge(alpha=alpha, solver="svd").fit(x_train, centroids)
+
+        x_val, val_targets = split_targets("test")
+        validation_mse = float(np.square(model.predict(x_val)[:, None, :] - val_targets).mean())
+        model_rows.append({
+            "transition": name, "training_sources": len(x_train), "validation_sources": len(x_val),
+            "loo_min_alpha": float(grid[best]), "loo_min_mse": float(mean_error[best]),
+            "loo_standard_error": standard_error, "one_se_alpha": alpha,
+            "validation_mse": validation_mse,
+        })
+
+        # Dimension scoring uses full-cohort means and the first at most 100
+        # raw source rows, each matched to one raw nearest target.
         raw_src, raw_tgt = [
             latent.loc[latent["label"].eq(group), DIMENSIONS].to_numpy(np.float32)
             for group in (source, target)
@@ -107,10 +123,8 @@ def fit_and_score(latent: pd.DataFrame, assets: Path, output: Path) -> tuple[pd.
         query = raw_src[:100]
         targets = raw_tgt[[np.argmin(np.linalg.norm(raw_tgt - row, axis=1)) for row in query]]
         scaled = scale(query, mean, std)
-        with torch.inference_mode():
-            prediction = np.concatenate([net(torch.from_numpy(row[None])).numpy() for row in scaled])
-        errors = np.stack([(pred - tgt) ** 2 for pred, tgt in zip(
-            scale(prediction, mean, std, inverse=True), targets)]).mean(0)
+        prediction = model.predict(scaled.astype(np.float64)).astype(np.float32)
+        errors = np.square(scale(prediction, mean, std, inverse=True) - targets).mean(axis=0)
         importance = (magnitude / (magnitude.max() + 1e-8)) * (1 - 0.3 * (errors / (errors.max() + 1e-8)))
         cutoff = importance.mean() + importance.std(ddof=0)
         selected = importance > cutoff
@@ -120,15 +134,7 @@ def fit_and_score(latent: pd.DataFrame, assets: Path, output: Path) -> tuple[pd.
             "threshold": float(cutoff), "selected": bool(selected[j]),
         } for j, dim in enumerate(DIMENSIONS))
 
-        # Reference weights are used only after scoring from the new model.
-        old = torch.load(assets / "reference" / f"{name}_seed0.pth", weights_only=True, map_location="cpu")
-        current = net.state_dict()
-        model_rows.append({
-            "transition": name, "trained_epochs": 1000, "seed": 0,
-            "reference_weights_exact": all(torch.equal(current[key], old[key]) for key in current),
-            "reference_weights_max_abs_difference": max(float((current[key] - old[key]).abs().max()) for key in current),
-        })
-        print(f"Trained {name}: {', '.join(np.array(DIMENSIONS)[selected])}", flush=True)
+        print(f"Fitted {name} (1-SE alpha = {alpha:.6g}): {', '.join(np.array(DIMENSIONS)[selected])}", flush=True)
     scores = pd.DataFrame(score_rows)
     scores.to_csv(output / "dimension_scores.csv", index=False)
     return scores, model_rows
@@ -246,12 +252,7 @@ def verify(assets: Path, entries: pd.DataFrame, sets: dict, ig: np.ndarray) -> d
     }
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--assets", type=Path, default=ASSETS)
-    parser.add_argument("--outdir", type=Path, default=Path("results/mlp_reproduction"))
-    args = parser.parse_args()
-    assets, output = args.assets.resolve(), args.outdir.resolve()
+def reproduce(assets: Path, output: Path) -> None:
     if output.exists() and any(output.iterdir()):
         raise FileExistsError(f"Choose an empty output directory: {output}")
     output.mkdir(parents=True, exist_ok=True)
@@ -276,13 +277,14 @@ def main() -> None:
         np.testing.assert_allclose(rotation.T @ rotation, np.eye(32), atol=1e-12, rtol=0)
         np.testing.assert_allclose(restored, native.loc[group_mask, DIMENSIONS].to_numpy(), atol=1e-10, rtol=0)
     scores, models = fit_and_score(latent, assets, output)
-    write_json(output / "mlp_training.json", {"models": models, "device": "cpu"})
+    write_json(output / "ridge_fit.json", {"models": models, "device": "cpu"})
     ig, _ = patient_ig(latent, assets, output)
     entries, sets = select(scores, ig, genes, output)
     verification = verify(assets, entries, sets, ig)
     verification.update({
-        "mlp_retrained": True, "mlp_training": models, "platform": platform.platform(),
+        "predictor": "one-standard-error Ridge", "ridge_fit": models, "platform": platform.platform(),
         "torch": str(torch.__version__), "numpy": np.__version__,
+        "scikit_learn": sklearn.__version__,
         "elapsed_seconds": time.monotonic() - start,
     })
     write_json(output / "verification.json", verification)
@@ -290,6 +292,28 @@ def main() -> None:
             and verification["all_4630_gene_dimension_entries_identical"]):
         raise SystemExit("Gene selections differ from the paper. See verification.json.")
     print(f"All five gene lists and all 4,630 gene–dimension entries match the paper. See {output}", flush=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--assets", type=Path, help="Directory containing the input manifest and files")
+    parser.add_argument("--outdir", type=Path, default=Path("results/ridge_1se_reproduction"))
+    args = parser.parse_args()
+    output = args.outdir.resolve()
+    if args.assets is not None:
+        reproduce(args.assets.resolve(), output)
+        return
+    for assets in (ASSETS, REPOSITORY_ASSETS):
+        if (assets / "manifest.json").is_file():
+            reproduce(assets, output)
+            return
+    if COMPANION_ARCHIVE.is_file():
+        with TemporaryDirectory(prefix="braid-ridge-") as temporary, ZipFile(COMPANION_ARCHIVE) as archive:
+            prefix = f"{ASSET_PATH.as_posix()}/"
+            archive.extractall(temporary, [name for name in archive.namelist() if name.startswith(prefix)])
+            reproduce(Path(temporary) / ASSET_PATH, output)
+        return
+    parser.error("Reproduction inputs are missing. Use a complete checkout or pass --assets PATH.")
 
 
 if __name__ == "__main__":

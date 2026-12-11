@@ -2,26 +2,28 @@
 
 An interpretable workflow for **bulk breast RNA-seq**: stage-specific VAEs,
 MNN/Procrustes alignment, descriptive supervised pseudotime, five source–target
-Informer models, and decoder-based Integrated Gradients (IG).
+Ridge predictors, and decoder-based Integrated Gradients (IG). The main
+analysis selects Ridge penalties using the one-standard-error (1-SE) rule.
 
 See [data provenance and outstanding gaps](docs/DATA.md) for the Figshare source
 and preparation of the historical expression inputs.
 
 ## Reproduce the paper gene lists
 
-`reproduce.py` retrains five seed-0 MLPs on the bundled VAE representations,
-recomputes Integrated Gradients from the five saved VAE checkpoints, and
-compares every gene and gene–dimension entry with the paper. The
-[MLP reproduction guide](reproducibility/mlp/README.md) gives the setup and
-execution commands for a fresh clone.
+`reproduce.py` fits the five 1-SE Ridge predictors on the bundled VAE
+representations and recomputes Integrated Gradients with the saved VAE decoders.
+It verifies all five gene lists and all 4,630 selected gene–dimension entries
+against the paper. Follow the [1-SE Ridge reproduction guide](reproducibility/ridge_1se/README.md)
+to set up and run a fresh clone. MLP is a comparator in the manuscript. The
+[historical MLP guide](reproducibility/mlp/README.md) documents its archived run.
 
 ## Verified container reproduction
 
 The [Docker reproduction guide](reproducibility/docker/README.md) provides separate
 Python and R Dockerfiles, immutable base-image digests, complete dependency locks,
 input preparation, execution commands, and verification results. The verified
-Python route recomputes the current patient-based IG selections from saved latent
-matrices and trained weights; the R route reruns the curated 1,123-sample DESeq2
+Python route reproduces the archived Informer-based selections from saved latent
+matrices and trained weights. The R route reruns the curated 1,123-sample DESeq2
 analysis. See the [validation summary](reproducibility/docker/VALIDATION.md) for
 agreement with the reference results and cross-platform numerical/UMAP differences.
 The Docker route uses the existing manuscript companion archives. The
@@ -74,8 +76,9 @@ The commands in this section are retained for the historical workflow. They do
 **not** reproduce the current paper's patient-based IG candidate lists. In
 particular, `analyze_cascaded_genes_aligned.py` uses native-coordinate attribution
 without the inverse alignment required for interpreting selected aligned axes.
-For the current results, use the [verified reproduction entry point](reproducibility/docker/README.md)
-and its [alignment and decoder checks](reproducibility/docker/ALIGNMENT.md).
+For the current results, run the [1-SE Ridge reproduction entry point](reproduce.py).
+The [alignment and decoder verification record](reproducibility/docker/ALIGNMENT.md)
+documents the coordinate checks from the earlier reproduction.
 
 Print commands without training:
 
@@ -186,7 +189,7 @@ Stage labels determine group-specific model assignment; visual separation alone 
 not evidence of universally superior representations. IG scores are decoder model
 associations, not causal gene effects. The historical attribution command above
 does not implement the corrected aligned-coordinate mapping. The current
-[`reproduce.py`](reproducibility/docker/python/package/reproduce.py) instead
+[`reproduce.py`](reproduce.py) instead
 differentiates through `decoder(u @ R.T)` and checks the saved coordinates and
 sampled IG calculations on every normal execution. See the
 [alignment verification record](reproducibility/docker/ALIGNMENT.md).
