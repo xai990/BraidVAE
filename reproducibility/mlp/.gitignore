@@ -1,0 +1,4 @@
+/manifest.json
+/reference/
+/inputs/*
+!/inputs/vae_*.pth

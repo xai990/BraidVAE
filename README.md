@@ -4,12 +4,16 @@ An interpretable workflow for **bulk breast RNA-seq**: stage-specific VAEs,
 MNN/Procrustes alignment, descriptive supervised pseudotime, five source–target
 Informer models, and decoder-based Integrated Gradients (IG).
 
-This code-and-documentation release includes recovered analysis scripts and
-execution instructions. Expression matrices, sample manifests, gene lists, latent
-representations, and model checkpoints are not distributed. **It is not yet a
-verified reproduction of every manuscript result from the Figshare source**:
-see [data provenance and outstanding gaps](docs/DATA.md) and
-[verification status](docs/REPRODUCIBILITY.md). No full retraining is claimed by this release.
+See [data provenance and outstanding gaps](docs/DATA.md) for the Figshare source
+and preparation of the historical expression inputs.
+
+## Reproduce the paper gene lists
+
+`reproduce.py` retrains five seed-0 MLPs on the archived VAE representations,
+recomputes Integrated Gradients from the five VAE checkpoints in this repository,
+and compares every gene and gene–dimension entry with the paper. The
+[MLP reproduction guide](reproducibility/mlp/README.md) describes the required
+local input bundle, installation, and the single execution command.
 
 ## Verified container reproduction
 
@@ -20,10 +24,9 @@ Python route recomputes the current patient-based IG selections from saved laten
 matrices and trained weights; the R route reruns the curated 1,123-sample DESeq2
 analysis. See the [validation summary](reproducibility/docker/VALIDATION.md) for
 agreement with the reference results and cross-platform numerical/UMAP differences.
-The required data and trained weights are supplied separately in the existing
-manuscript companion archives, not in this repository. This route does not claim
-complete raw-expression-to-VAE retraining; the historical training instructions
-below describe a separate execution path.
+The Docker route uses the existing manuscript companion archives. The
+historical training instructions below describe model fitting on expression
+inputs.
 
 ## 1. Install
 
