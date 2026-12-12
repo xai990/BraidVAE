@@ -6,7 +6,6 @@ locked URLs, or copied from an existing verified cache, and checked with SHA256.
 from __future__ import annotations
 
 import argparse
-import csv
 import hashlib
 import json
 import shutil
@@ -124,8 +123,7 @@ def stage_ridge() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--latent-archive', type=Path, help='Also stage the archived Informer workflow.')
-    parser.add_argument('--deseq-archive', type=Path, help='Also prepare the separate historical R analysis.')
-    parser.add_argument('--cache', type=Path, help='Existing directory with python/wheelhouse, r/sources and r/system.')
+    parser.add_argument('--cache', type=Path, help='Existing directory containing python/wheelhouse.')
     parser.add_argument('--offline', action='store_true', help='Use local files/cache only; fail if any dependency is missing.')
     args = parser.parse_args()
     assets = json.loads((ROOT / 'assets.lock.json').read_text())
@@ -136,18 +134,6 @@ def main() -> None:
     for wheel in wheels:
         obtain('python/wheelhouse/' + wheel['filename'], wheel['url'], wheel['sha256'], args.cache, args.offline)
     print('The 1-SE Ridge Docker build context is ready.')
-    if not args.deseq_archive:
-        return
-    extract_locked(args.deseq_archive, 'r', assets['r'])
-    with (ROOT / 'r/sources.lock.csv').open() as stream:
-        packages = list(csv.DictReader(stream))
-    for package in packages:
-        obtain('r/sources/' + package['filename'], package['url'], package['sha256'], args.cache, args.offline)
-    (ROOT / 'r/sources/SHA256SUMS').write_text(''.join(f"{p['sha256']}  {p['filename']}\n" for p in packages))
-    system = json.loads((ROOT / 'r/system/source.json').read_text())
-    name = system['url'].rsplit('/', 1)[1]
-    obtain('r/system/' + name, system['url'], system['sha256'], args.cache, args.offline)
-    print('Both Docker build contexts are ready. Analysis scripts and input files are unchanged.')
 
 
 if __name__ == '__main__':

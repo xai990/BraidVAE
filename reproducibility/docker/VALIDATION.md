@@ -53,7 +53,8 @@ inputs, run IDs and outputs refer to the earlier Informer and R images.
 
 Validation date: 2026-12-06. Platform: **Linux ARM64, CPU**.
 The historical Informer and R images were built, executed, exported, and reloaded successfully.
-The recipes and installed environments are recorded in `validation/`.
+The validation directory contains historical build checks and package lists.
+Only the Python workflows include runnable scripts and build instructions here.
 The image archives are local validation artifacts, not downloads from this repository.
 The preparation helper at the time was checked using both the verified local cache
 and a fresh dependency download. Images rebuilt from these prepared GitHub
@@ -90,7 +91,8 @@ the manuscript's archived figures.
 
 ### Archived R and DESeq2 run
 
-This separate verification used the stricter curation protocol. The main analysis
+This section reports historical results only. The R scripts and container build
+files are maintained locally. This run used the stricter curation protocol. The main analysis
 uses 1,129 matched records. The checks below cover the earlier R run only and
 do not validate Table V or Supplemental Table S4.
 

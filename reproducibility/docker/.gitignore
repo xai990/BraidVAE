@@ -13,16 +13,12 @@ __pycache__/
 /python/package/reference/
 /python/package/determinism/
 /python/package/requirements.txt
-/r/sources/
-/r/package/inputs/
-/r/package/reference_results/
+/r/
+/compare_r_repeats.py
 
 # Override broad historical repository rules for these source/metadata files.
 !run_container.py
 !check_umap.py
-!r/package/run_curated_deseq2.R
-!r/package/required_raw_inputs.csv
-!r/sources.lock.csv
 !validation/r_environment/r-installed-packages.csv
 !validation/python_environment/system-packages.tsv
 !validation/r_environment/system-packages.tsv

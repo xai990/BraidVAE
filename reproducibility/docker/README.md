@@ -53,8 +53,8 @@ SHA-256 hashes and stages 18 input files and three reference files under
 `python/ridge/` together with the checkout's `reproduce.py`. The directory name
 `reproducibility/mlp/` reflects where these shared inputs were originally
 published. The Ridge image excludes the MLP checkpoints and the archived
-Informer package. No companion ZIP, expression matrix, submodule checkout
-or R installation is needed for Ridge.
+Informer package. Ridge requires no companion ZIP, expression
+matrix or submodule checkout.
 
 The inputs include the native and aligned latent matrices for 1,138 records,
 the original 759/379 split, rotations, fitted scalers, VAE checkpoints and
@@ -107,13 +107,11 @@ docker run --rm --network none --read-only \
   --entrypoint python braid-python:ridge-1se compare_results.py python --run-name run_01
 ```
 
-## Separate archived workflows
+## Archived Informer workflow
 
-These optional commands use historical companion files checked against
-[assets.lock.json](assets.lock.json). Run them from `reproducibility/docker/`.
-The default 1-SE Ridge run requires neither archive.
-
-### Informer
+Only the optional Informer workflow needs a companion archive. The preparation
+helper verifies the archive against [assets.lock.json](assets.lock.json).
+Run the following commands from `reproducibility/docker/`.
 
 To inspect the earlier predictor and UMAP reproduction, use its separate
 Dockerfile and tag. The archived entry point is `python/package/reproduce.py`.
@@ -124,21 +122,3 @@ docker build --platform linux/arm64 --network none \
   -f python/Dockerfile.informer -t braid-python:frozen-latent-20261206 python
 python3 run_container.py informer --run-name historical_01
 ```
-
-### R and DESeq2
-
-The archived R container uses the stricter 1,123-sample curation protocol.
-The main DESeq2 results in Table V and Supplemental Table S4 use 1,129 records.
-The R checks documented here apply only to the archived analysis.
-To repeat it, provide the original R archive and a count directory containing
-`brcarsemcounttcga.txt`, `brcarsemcounttcgat.txt` and `breastrsemcountgtex.txt`.
-
-```bash
-python3 prepare.py --deseq-archive /path/to/DESeq2_sample_curation_and_reanalysis.zip
-docker build --platform linux/arm64 --network none -t braid-deseq2:curated1123-20261206 r
-python3 run_container.py r --run-name run_01 --counts /absolute/path/raw_counts
-```
-
-The helper checks the hashes of the RSEM expected-count files before mounting
-the directory read-only. The count matrices remain external to the image.
-`compare_r_repeats.py` compares two independent archived R runs.

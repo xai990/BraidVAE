@@ -82,3 +82,8 @@ build/
 Figures/
 
 /gene_names.txt
+
+# Keep local R analysis scripts out of the public checkout.
+*.[Rr]
+*.[Rr]md
+*.[Rr]script

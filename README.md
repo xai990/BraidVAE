@@ -34,9 +34,9 @@ python3 run_container.py
 
 The five lists and verification report are in `runs/python/run_01/results/`.
 See the [numerical checks](reproducibility/docker/VALIDATION.md) and
-[output guide](reproducibility/docker/README.md). The archived Informer and
-R/DESeq2 workflows have separate instructions. The following sections cover the
-historical expression-data training pipeline.
+[output guide](reproducibility/docker/README.md). The Docker guide also covers
+the archived Informer workflow. The following sections describe the historical
+expression-data training pipeline.
 
 ## 1. Install
 
