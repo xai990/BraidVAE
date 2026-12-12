@@ -104,7 +104,6 @@
   "genes_in_all_five": 92,
   "all_4630_memberships_match_table_s1": true,
   "all_160_scores_and_flags_match_table_s5": true,
-  "table_s8_original_and_rank_normalized_selection_flags_match": true,
   "all_validation_mse_match_table_vii_at_six_decimals": true,
   "all_penalties_match_macos": true,
   "max_absolute_dimension_importance_difference_vs_macos": 0.0,
