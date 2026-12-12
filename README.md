@@ -17,18 +17,26 @@ against the paper. Follow the [1-SE Ridge reproduction guide](reproducibility/ri
 to set up and run a fresh clone. MLP is a comparator in the manuscript. The
 [historical MLP guide](reproducibility/mlp/README.md) documents its archived run.
 
-## Verified container reproduction
+## Docker for the paper gene lists
 
-The [Docker reproduction guide](reproducibility/docker/README.md) provides separate
-Python and R Dockerfiles, immutable base-image digests, complete dependency locks,
-input preparation, execution commands, and verification results. The verified
-Python route reproduces the archived Informer-based selections from saved latent
-matrices and trained weights. The R route reruns the curated 1,123-sample DESeq2
-analysis. See the [validation summary](reproducibility/docker/VALIDATION.md) for
-agreement with the reference results and cross-platform numerical/UMAP differences.
-The Docker route uses the existing manuscript companion archives. The
-historical training instructions below describe model fitting on expression
-inputs.
+The [Docker image](reproducibility/docker/README.md) runs the same repository-root
+`reproduce.py` by default. It fits five **1-SE Ridge** predictors and recomputes
+patient-based Integrated Gradients from the saved latent matrices and VAE
+decoders in this checkout. Use a Linux ARM64 Docker engine and Python 3.10+
+on the host. Run these commands from the repository root.
+
+```bash
+cd reproducibility/docker
+python3 prepare.py
+docker build --platform linux/arm64 --network none -t braid-python:ridge-1se python
+python3 run_container.py
+```
+
+The five lists and verification report are in `runs/python/run_01/results/`.
+See the [numerical checks](reproducibility/docker/VALIDATION.md) and
+[output guide](reproducibility/docker/README.md). The archived Informer and
+R/DESeq2 workflows have separate instructions. The following sections cover the
+historical expression-data training pipeline.
 
 ## 1. Install
 
@@ -78,7 +86,7 @@ particular, `analyze_cascaded_genes_aligned.py` uses native-coordinate attributi
 without the inverse alignment required for interpreting selected aligned axes.
 For the current results, run the [1-SE Ridge reproduction entry point](reproduce.py).
 The [alignment and decoder verification record](reproducibility/docker/ALIGNMENT.md)
-documents the coordinate checks from the earlier reproduction.
+describes the coordinate checks performed by the Ridge entry point.
 
 Print commands without training:
 

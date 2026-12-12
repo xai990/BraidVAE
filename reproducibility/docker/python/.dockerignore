@@ -4,10 +4,10 @@
 !wheelhouse/**
 !requirements.lock
 !wheel-lock.json
-!package
-!package/reproduce.py
-!package/manifest.json
-!package/inputs
-!package/inputs/**
-!package/reference
-!package/reference/**
+!ridge
+!ridge/reproduce.py
+!ridge/manifest.json
+!ridge/inputs
+!ridge/inputs/**
+!ridge/reference
+!ridge/reference/**

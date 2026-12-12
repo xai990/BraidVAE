@@ -8,6 +8,7 @@ __pycache__/
 /runs/
 /verification/
 /python/wheelhouse/
+/python/ridge/
 /python/package/inputs/
 /python/package/reference/
 /python/package/determinism/

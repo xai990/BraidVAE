@@ -1,6 +1,8 @@
 # Reproduce the paper gene lists with 1-SE Ridge
 
-Run on CPU from a fresh clone with Python 3.10:
+The [Docker instructions](../docker/README.md) run the same entry point by
+default on Linux ARM64 CPU. For a local Python 3.10 environment, start with
+a fresh clone and run the following commands.
 
 ```sh
 git clone https://github.com/xai990/BraidVAE.git

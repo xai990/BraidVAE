@@ -5,9 +5,11 @@ import numpy as np
 import pandas as pd
 W=Path(__file__).resolve().parent
 ap=argparse.ArgumentParser(description=__doc__)
-ap.add_argument('workflow',choices=['python','r'])
+ap.add_argument('workflow',choices=['python','r','informer'],nargs='?',default='python')
 ap.add_argument('--run-name',default='run_01')
 a=ap.parse_args()
+if not a.run_name.replace('_','').replace('-','').isalnum():
+ ap.error('Use letters, digits, underscores or hyphens for --run-name.')
 out=W/'runs'/a.workflow/a.run_name/'results'
 dest=W/'verification';dest.mkdir(exist_ok=True)
 def numeric(x,y):
@@ -25,6 +27,39 @@ def sha(p):
   for b in iter(lambda:f.read(1048576),b''):h.update(b)
  return h.hexdigest()
 if a.workflow=='python':
+    ref = W / 'python/ridge/reference'
+    verification = json.loads((out / 'verification.json').read_text())
+    if verification.get('predictor') != 'one-standard-error Ridge':
+        raise ValueError('Expected output from the 1-SE Ridge image')
+    keys = ['transition', 'dimension', 'gene']
+    def entries(path):
+        return pd.read_csv(path, keep_default_na=False).set_index(
+            keys, verify_integrity=True).sort_index()
+    expected = entries(ref / 'paper_gene_entries.csv')
+    actual = entries(out / 'gene_dimension_entries.csv')
+    if len(actual) != 4630 or not actual.index.equals(expected.index):
+        raise ValueError('Gene-dimension memberships differ from the reference')
+    paper = pd.read_csv(ref / 'paper_gene_lists.csv', keep_default_na=False)
+    lists = pd.read_csv(out / 'gene_lists.csv', keep_default_na=False)
+    if len(lists.columns) != 5 or not lists.columns.equals(paper.columns):
+        raise ValueError('Unexpected gene list columns')
+    counts = {}
+    for column in paper:
+        genes = lists.loc[lists[column] != '', column]
+        if not genes.is_unique or set(genes) != set(paper[column]) - {''}:
+            raise ValueError(f'Candidate gene set differs for {column}')
+        counts[column] = len(genes)
+    report = {
+        'scope': '1-SE Ridge compared with the bundled paper references',
+        'gene_counts': counts,
+        'gene_dimension_entries': len(actual),
+        'all_memberships_match': True,
+        'selected_IG': numeric(expected['IG_score'], actual['IG_score']),
+        'mean_absolute_IG': numeric(np.load(ref / 'paper_mean_abs_ig.npy'),
+                                    np.load(out / 'mean_abs_ig.npy')),
+        'ridge_fit': json.loads((out / 'ridge_fit.json').read_text())['models'],
+    }
+elif a.workflow=='informer':
  ref=W/'python/package/determinism/runs/run_01'
  report={'scope':'Linux ARM64 container versus frozen macOS ARM64 saved-asset reproduction',
   'internal_verification':json.loads((out/'verification.json').read_text()),'arrays':{},'tables':{}}
@@ -76,7 +111,7 @@ elif a.workflow=='r':
     u[c]=u[c].map(lambda s:Path(s).name if isinstance(s,str) else s)
     v[c]=v[c].map(lambda s:Path(s).name if isinstance(s,str) else s)
   report['curation'][name]={'same_shape':u.shape==v.shape,'equal_after_source_path_normalization':u.equals(v)}
- # The published S4-format export is independently checked against the new fit.
+ # The historical 1,123-sample export is independently checked against the new fit.
  s4=pd.read_csv(ref/'Table_S4_curated_1123.csv.gz')
  labels={'GTEx normal':'normal_GTEX','TCGA normal':'normal_TCGA','Stage I':'Stage_I','Stage II':'Stage_II','Stage III':'Stage_III'}
  s4['transition']=s4.StateA.map(labels)+'_to_'+s4.StateB.map(labels)

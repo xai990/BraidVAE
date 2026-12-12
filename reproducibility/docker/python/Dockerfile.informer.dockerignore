@@ -1,0 +1,13 @@
+*
+!Dockerfile
+!wheelhouse
+!wheelhouse/**
+!requirements.lock
+!wheel-lock.json
+!package
+!package/reproduce.py
+!package/manifest.json
+!package/inputs
+!package/inputs/**
+!package/reference
+!package/reference/**

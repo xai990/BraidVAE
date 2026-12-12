@@ -1,143 +1,144 @@
-# Verified Docker reproduction
+# Reproduce the five gene lists with 1-SE Ridge
 
-This directory contains the Docker recipes, complete dependency locks, preparation
-and execution commands, and validation summaries for two verified workflows.
-These Docker materials are maintained in this GitHub repository.
+The default Python image runs [the repository entry point](../../reproduce.py).
+It selects a Ridge penalty for each comparison using training-source
+leave-one-out errors and the one-standard-error rule. It recomputes dimension
+scores, patient-based Integrated Gradients (IG) and gene lists, then checks the
+lists and gene–dimension memberships against the bundled paper references.
 
-| Workflow | Starting inputs | Recomputed outputs |
-|---|---|---|
-| Python | Saved native/aligned latent matrices, alignment transformations, trained decoder and Informer weights | Dimension scores and selections, patient-based Integrated Gradients, candidate genes, supervised pseudotime, and plots |
-| R | Original RSEM expected counts, sample crosswalk inputs, and fixed BRAID gene lists | Sample curation to 1,123 samples, five DESeq2 contrasts, full gene-level statistics, and BRAID overlaps |
+## Run from a fresh clone
 
-The Python route starts from saved representations and trained weights. It does
-not retrain VAEs from expression data. Neither route reruns ToppGene or STRING.
-The numerical analysis entry points are unchanged from the verified companion
-archives. The repository contains code and metadata; it does not redistribute
-sample-level data, model weights, dependency binaries, or built image archives.
-
-## Verified environment
-
-- **Linux ARM64, CPU**. AMD64 and GPU execution have not been validated.
-- Python **3.10.2**, PyTorch **2.10.0+cpu**, Scanpy **1.11.5**. All 45 downloaded
-  wheels, including transitive dependencies and pip, have exact versions and
-  hashes in `python/requirements.lock` and `python/wheel-downloads.lock.json`.
-- R **4.3.3**, DESeq2 **1.42.1**, with 52 non-base packages fixed in
-  `r/sources.lock.csv`. R base components and the OS packages are fixed by the base
-  image digest. The additional curl development package is pinned separately.
-- Both base images are referenced by immutable digests. Package installation
-  during the image build is offline and checks SHA256 hashes.
-- The Python entry point enforces fixed seeds, deterministic PyTorch algorithms,
-  eight computation threads, one inter-operation thread, and one Numba/Scanpy job.
-  R uses serial BiocParallel and single-thread numerical-library settings.
-
-The complete verification results and their scope are described in
-[VALIDATION.md](VALIDATION.md). Installed package manifests and machine-readable
-comparisons are in [validation/](validation/).
-The forward/inverse coordinate convention, its implementation inside decoder
-differentiation, and the checks performed on each run are detailed in
-[ALIGNMENT.md](ALIGNMENT.md).
-
-## 1. Prepare the build contexts
-
-Use Python 3.10 or newer for the preparation and execution helpers. These helpers
-use only the standard library. Obtain the existing manuscript companion archives
-`BRAID_VAE_latent_reproduction.zip` and
-`DESeq2_sample_curation_and_reanalysis.zip`. Their verified archive and member
-hashes are recorded in `assets.lock.json`; use those versions without modifying
-their contents.
-
-From this directory:
+The tested platform is **Linux ARM64 CPU**. Use Docker with BuildKit and
+Python 3.10 or newer on the host. The preparation and launch helpers use only
+the Python standard library. The initial checkout, locked wheels and base
+image require network access or a populated cache. The model run is offline.
 
 ```bash
-python3 prepare.py \
-  --latent-archive /absolute/path/BRAID_VAE_latent_reproduction.zip \
-  --deseq-archive /absolute/path/DESeq2_sample_curation_and_reanalysis.zip
+git clone https://github.com/xai990/BraidVAE.git
+cd BraidVAE/reproducibility/docker
+python3 prepare.py
+docker build --platform linux/arm64 --network none -t braid-python:ridge-1se python
+python3 run_container.py
 ```
 
-Preparation verifies and extracts the required input/reference files, then
-downloads the exact dependency archives from the locked official URLs. Existing
-files are checked, not silently overwritten. The prepared inputs and downloaded
-binaries are excluded from Git. An existing dependency cache can be reused with
-`--cache /path/to/cache --offline`; the cache uses the same `python/wheelhouse`,
-`r/sources`, and `r/system` directory layout.
+`python3 run_container.py python` selects the same image. The helper supplies
+a read-only root filesystem, temporary scratch space, no network and a writable
+output mount. It uses the image's default command. The full IG calculation
+takes time. To check progress, read `runs/python/run_01/container.log`.
 
-Keep the prepared directory, lock files, and dependency archives if offline
-rebuilding is required. Preparation needs network access unless the cache is
-complete. Initial base-image retrieval also requires network access if those
-images are not already available locally.
-
-## 2. Build
-
-Start Docker with Linux ARM64 support, then run:
+For a second run, choose a new output directory.
 
 ```bash
-docker build --platform linux/arm64 --network none \
-  -t braid-python:frozen-latent-20261206 python
-docker build --platform linux/arm64 --network none \
-  -t braid-deseq2:curated1123-20261206 r
+python3 run_container.py --run-name run_02
 ```
 
-The Dockerfiles, analysis scripts, locked dependencies, and prepared inputs match
-the validated image build contexts. Local image identifiers and environment
-manifests from the validation are retained in `validation/`. Those identifiers
-are provenance records, not claims that the images have been published to a
-container registry.
-
-## 3. Run
+The helper refuses to overwrite a nonempty run. From the same directory, the
+equivalent direct command for a separate run is
 
 ```bash
-python3 run_container.py python --run-name run_01
-python3 run_container.py r --run-name run_01 --counts /absolute/path/raw_counts
+mkdir direct-output
+docker run --rm --platform linux/arm64 --network none --read-only \
+  --tmpfs /tmp:rw,exec,size=1g --cap-drop ALL --security-opt no-new-privileges \
+  -v "$PWD/direct-output:/outputs" braid-python:ridge-1se
 ```
 
-The R count directory must contain:
+The image writes to `/outputs/results` by default. This direct invocation puts
+the files in `direct-output/results/`. Build the image locally using the commands
+above. The tag identifies a local build.
 
-- `brcarsemcounttcga.txt`
-- `brcarsemcounttcgat.txt`
-- `breastrsemcountgtex.txt`
+## Inputs and build
 
-The helper checks these files against `r/package/required_raw_inputs.csv` before
-launching the R analysis. These are expected counts, not the normalized/log-scale
-expression used for BRAID representation learning. They are external inputs and
-are not included in this repository or its Docker build contexts.
+`prepare.py` reads the shared [input manifest](../mlp/manifest.json), verifies
+SHA-256 hashes and stages 18 input files and three reference files under
+`python/ridge/` together with the checkout's `reproduce.py`. The directory name
+`reproducibility/mlp/` reflects where these shared inputs were originally
+published. The Ridge image excludes the MLP checkpoints and the archived
+Informer package. No companion ZIP, expression matrix, submodule checkout
+or R installation is needed for Ridge.
 
-Both analysis containers run with networking disabled, a read-only root
-filesystem, and a writable output directory. Raw counts are mounted read-only.
-Results, logs, image identifiers, execution settings, and exit codes are recorded
-under `runs/<workflow>/<run-name>/`. Choose a new run name for another execution;
-the helper refuses to overwrite existing results.
+The inputs include the native and aligned latent matrices for 1,138 records,
+the original 759/379 split, rotations, fitted scalers, VAE checkpoints and
+the ordered list of 4,098 genes. The workflow uses the trained decoders and
+[checks inverse alignment](ALIGNMENT.md). It fits Ridge and recomputes IG.
+It does not retrain the VAEs, refit MNN/Procrustes, regenerate UMAP or run
+downstream expression, enrichment or network analyses.
 
-## 4. Compare outputs
+The [Dockerfile](python/Dockerfile) pins the base image by digest.
+[Wheel URLs](python/wheel-downloads.lock.json) and
+[dependency hashes](python/requirements.lock) cover the Linux ARM64 Python
+environment. To prepare offline, supply a cache with `python/wheelhouse/`
+and ensure Docker already has the pinned base image.
 
-The reference outputs extracted during preparation are used only for checking
-the newly calculated results. The comparison helper requires NumPy and pandas;
-it can be run in the already built Python image:
+```bash
+python3 prepare.py --offline --cache /path/to/cache
+```
+
+Repeat preparation and rebuild after updating the checkout. The image contains
+the staged files at build time.
+
+## Outputs and checks
+
+For a default helper run, open `runs/python/run_01/results/`. The parent
+directory holds the container log and `execution.json` with the image ID,
+execution command, platform, elapsed time and exit status.
+
+| Output | Contents |
+|---|---|
+| `ridge_fit.json` | Five fitted penalties, training cross-validation summaries and validation MSE |
+| `dimension_scores.csv` | All 160 dimension scores, cutoffs and selections |
+| `mean_abs_ig.npy` | Mean absolute IG matrix with 4,098 rows and 32 columns |
+| `captum_checks.csv` | 25 sampled IG checks |
+| `gene_dimension_entries.csv` | 4,630 selected gene–dimension memberships and attribution scores |
+| `gene_lists.csv` | Five deduplicated gene lists |
+| `verification.json` | Predictor, per-comparison counts and differences, IG comparison and environment |
+
+The script fails if the selected gene sets or gene–dimension memberships
+differ from the references. The expected counts in manuscript order are
+**1,048, 1,028, 754, 506 and 641**. See the [validation record](VALIDATION.md)
+for the comparison with the paper and the macOS calculations.
+
+To check the saved CSVs again, run the optional comparison in this image.
+It reads the staged references and writes `verification/python_run_01_comparison.json`.
 
 ```bash
 mkdir -p verification
 docker run --rm --network none --read-only \
   -v "$PWD:/work:ro" -v "$PWD/verification:/work/verification" -w /work \
-  --entrypoint python braid-python:frozen-latent-20261206 \
-  compare_results.py python --run-name run_01
-
-docker run --rm --network none --read-only \
-  -v "$PWD:/work:ro" -v "$PWD/verification:/work/verification" -w /work \
-  --entrypoint python braid-python:frozen-latent-20261206 \
-  compare_results.py r --run-name run_01
+  --entrypoint python braid-python:ridge-1se compare_results.py python --run-name run_01
 ```
 
-To repeat the R analysis independently, run it again with `--run-name run_02`.
-`compare_r_repeats.py` compares these two R runs, including uncompressed table
-contents. `check_umap.py` is the separate UMAP-only check used in validation; it
-runs inside the Python image with `PYTHONHASHSEED=0` and a writable `/verification`
-mount.
+## Separate archived workflows
 
-## Reproducibility boundary
+These optional commands use historical companion files checked against
+[assets.lock.json](assets.lock.json). Run them from `reproducibility/docker/`.
+The default 1-SE Ridge run requires neither archive.
 
-The verified Linux run recovered all reported dimension and gene selections and
-all DESeq2 classifications. Continuous values were not all bitwise identical to
-the macOS reference. UMAP coordinates also differed between the two platforms;
-independent UMAP calculations within the fixed Linux environment were identical.
-UMAP is visualization-only and does not enter candidate selection. These results
-do not establish universal bitwise equivalence across operating systems,
-processors, or GPU implementations.
+### Informer
+
+To inspect the earlier predictor and UMAP reproduction, use its separate
+Dockerfile and tag. The archived entry point is `python/package/reproduce.py`.
+
+```bash
+python3 prepare.py --latent-archive /path/to/BRAID_VAE_latent_reproduction.zip
+docker build --platform linux/arm64 --network none \
+  -f python/Dockerfile.informer -t braid-python:frozen-latent-20261206 python
+python3 run_container.py informer --run-name historical_01
+```
+
+### R and DESeq2
+
+The archived R container uses the stricter 1,123-sample curation protocol.
+The main DESeq2 results in Table V and Supplemental Table S4 use 1,129 records.
+The R checks documented here apply only to the archived analysis.
+To repeat it, provide the original R archive and a count directory containing
+`brcarsemcounttcga.txt`, `brcarsemcounttcgat.txt` and `breastrsemcountgtex.txt`.
+
+```bash
+python3 prepare.py --deseq-archive /path/to/DESeq2_sample_curation_and_reanalysis.zip
+docker build --platform linux/arm64 --network none -t braid-deseq2:curated1123-20261206 r
+python3 run_container.py r --run-name run_01 --counts /absolute/path/raw_counts
+```
+
+The helper checks the hashes of the RSEM expected-count files before mounting
+the directory read-only. The count matrices remain external to the image.
+`compare_r_repeats.py` compares two independent archived R runs.

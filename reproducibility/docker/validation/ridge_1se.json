@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-11",
+  "scope": "Fixed latent matrices, rotations, scalers and VAE decoders. Refit five 1-SE Ridge models and recompute patient IG and candidate selection.",
+  "platform": "Linux ARM64 CPU",
+  "image_id_of_local_default_build": "sha256:c3f9a45f3fe895a7b2bdb858dac5e3cfea9a2998e4fa0f50ef5984a95e57b391",
+  "image_tag": "braid-python:ridge-1se",
+  "default_entrypoint_and_cmd": true,
+  "network": "none",
+  "root_filesystem": "read-only",
+  "root_reproduce_py_sha256": "68053ead0d17b5d13b518b049892b16905076d6933c96b28275508789ab6a3b4",
+  "dependency_lock_sha256": "fff865c7be94dca3e75bc44e3d4dc49193a20414854572e748b0b2d38c8f1412",
+  "runs": [
+    "Repository entry point and shared files in the pinned Python environment",
+    "Ridge supplement entry point and files in the pinned Python environment",
+    "Newly built Docker image with its default entry point and repository inputs"
+  ],
+  "output_sha256_identical_in_three_runs": {
+    "ridge_fit.json": "ae65a0e4af3d9a32571d18798e74ecee87cc463236d28935c29df2531816093d",
+    "dimension_scores.csv": "bf93dba2ab139c9824732517356dc8684dd1d58dd1986213804560f9be517b5b",
+    "mean_abs_ig.npy": "1bdd105fe13a32bfddd7557af0dfe9e8c179bc285863e2f3f9993055f7c9e3e6",
+    "gene_lists.csv": "e5c23574292e8c9eba7eeac485ea5351d2c4497e8c988cc8cc5fca65c9bcdad3",
+    "gene_dimension_entries.csv": "2cf8520c996adf4083715736f6c5b5a226b1752f9f476630a355c23e617f16c4",
+    "captum_checks.csv": "c9932fcc219bec3825e8477f15317c2036cbeacc6c77ece3a4e52218d816f3c6"
+  },
+  "comparisons": [
+    {
+      "comparison": "GTEx normal to TCGA normal",
+      "one_se_alpha": 100.0,
+      "validation_mse": 0.059080321533938454,
+      "selected_dimensions": [
+        "z3",
+        "z5",
+        "z21",
+        "z23",
+        "z25",
+        "z26",
+        "z32"
+      ],
+      "distinct_genes": 1048,
+      "gene_dimension_entries": 1246,
+      "gene_jaccard_vs_table_s1": 1.0
+    },
+    {
+      "comparison": "GTEx normal to Stage I",
+      "one_se_alpha": 100.0,
+      "validation_mse": 0.007218930123823572,
+      "selected_dimensions": [
+        "z3",
+        "z5",
+        "z6",
+        "z21",
+        "z23",
+        "z26",
+        "z32"
+      ],
+      "distinct_genes": 1028,
+      "gene_dimension_entries": 1253,
+      "gene_jaccard_vs_table_s1": 1.0
+    },
+    {
+      "comparison": "TCGA normal to Stage I",
+      "one_se_alpha": 74.98942093324558,
+      "validation_mse": 0.09077439074870504,
+      "selected_dimensions": [
+        "z5",
+        "z6",
+        "z15",
+        "z21",
+        "z26"
+      ],
+      "distinct_genes": 754,
+      "gene_dimension_entries": 883,
+      "gene_jaccard_vs_table_s1": 1.0
+    },
+    {
+      "comparison": "Stage I to Stage II",
+      "one_se_alpha": 237.13737056616552,
+      "validation_mse": 0.10211614862404401,
+      "selected_dimensions": [
+        "z3",
+        "z18",
+        "z23"
+      ],
+      "distinct_genes": 506,
+      "gene_dimension_entries": 533,
+      "gene_jaccard_vs_table_s1": 1.0
+    },
+    {
+      "comparison": "Stage II to Stage III",
+      "one_se_alpha": 23.71373705661655,
+      "validation_mse": 1.0255511987287407,
+      "selected_dimensions": [
+        "z3",
+        "z7",
+        "z23",
+        "z31"
+      ],
+      "distinct_genes": 641,
+      "gene_dimension_entries": 715,
+      "gene_jaccard_vs_table_s1": 1.0
+    }
+  ],
+  "distinct_genes_in_union": 1509,
+  "genes_in_all_five": 92,
+  "all_4630_memberships_match_table_s1": true,
+  "all_160_scores_and_flags_match_table_s5": true,
+  "table_s8_original_and_rank_normalized_selection_flags_match": true,
+  "all_validation_mse_match_table_vii_at_six_decimals": true,
+  "all_penalties_match_macos": true,
+  "max_absolute_dimension_importance_difference_vs_macos": 0.0,
+  "max_absolute_mean_ig_difference_vs_macos": 2.7939677238464355e-08,
+  "max_absolute_selected_ig_difference_vs_table_s1": 2.7939677238464355e-08,
+  "captum_spot_checks_passed": 25
+}

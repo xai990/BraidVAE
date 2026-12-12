@@ -91,19 +91,54 @@ def obtain(relative: str, url: str, digest: str, cache: Path | None, offline: bo
     print(f'Verified {relative}', flush=True)
 
 
+def stage_ridge() -> None:
+    """Reuse the root script and the frozen inputs already tracked in Git."""
+    source = ROOT.parent / 'mlp'
+    target = ROOT / 'python' / 'ridge'
+    manifest = json.loads((source / 'manifest.json').read_text())
+    # The shared manifest includes MLP comparison weights. Ridge only uses the
+    # VAE inputs and the three paper references, never the fitted MLPs.
+    references = {'reference/paper_gene_entries.csv', 'reference/paper_gene_lists.csv',
+                  'reference/paper_mean_abs_ig.npy'}
+    needed = [item for item in manifest
+              if item['file'].startswith('inputs/') or item['file'] in references]
+    files = {item['file'] for item in needed}
+    if len(files) != len(needed) or not references <= files:
+        raise ValueError('Incomplete or duplicate Ridge manifest entries')
+    for item in needed:
+        relative = PurePosixPath(item['file'])
+        if '..' in relative.parts or relative.is_absolute():
+            raise ValueError(f'Invalid manifest path: {relative}')
+        check(source / relative, item['sha256'])
+    target.mkdir(parents=True, exist_ok=True)
+    for item in needed:
+        path = target / item['file']
+        path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / item['file'], path)
+        check(path, item['sha256'])
+    shutil.copyfile(ROOT.parents[1] / 'reproduce.py', target / 'reproduce.py')
+    (target / 'manifest.json').write_text(json.dumps(needed, indent=2) + '\n')
+    print(f'1-SE Ridge: staged root reproduce.py and {len(needed)} verified files')
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--latent-archive', required=True, type=Path)
-    parser.add_argument('--deseq-archive', required=True, type=Path)
+    parser.add_argument('--latent-archive', type=Path, help='Also stage the archived Informer workflow.')
+    parser.add_argument('--deseq-archive', type=Path, help='Also prepare the separate historical R analysis.')
     parser.add_argument('--cache', type=Path, help='Existing directory with python/wheelhouse, r/sources and r/system.')
     parser.add_argument('--offline', action='store_true', help='Use local files/cache only; fail if any dependency is missing.')
     args = parser.parse_args()
     assets = json.loads((ROOT / 'assets.lock.json').read_text())
-    extract_locked(args.latent_archive, 'python', assets['python'])
-    extract_locked(args.deseq_archive, 'r', assets['r'])
+    stage_ridge()
+    if args.latent_archive:
+        extract_locked(args.latent_archive, 'python', assets['python'])
     wheels = json.loads((ROOT / 'python/wheel-downloads.lock.json').read_text())
     for wheel in wheels:
         obtain('python/wheelhouse/' + wheel['filename'], wheel['url'], wheel['sha256'], args.cache, args.offline)
+    print('The 1-SE Ridge Docker build context is ready.')
+    if not args.deseq_archive:
+        return
+    extract_locked(args.deseq_archive, 'r', assets['r'])
     with (ROOT / 'r/sources.lock.csv').open() as stream:
         packages = list(csv.DictReader(stream))
     for package in packages:
