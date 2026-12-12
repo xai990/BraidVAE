@@ -4,23 +4,26 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Callable
 import csv
 import hashlib
 import json
 import os
 import platform
+import shutil
+import ssl
 import sys
 import time
+import urllib.error
+import urllib.request
 from itertools import zip_longest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-ROOT = Path(__file__).resolve().parent
-ASSET_PATH = Path("reproducibility") / "ridge_1se"
-ASSETS = ROOT / ASSET_PATH
-REPOSITORY_ASSETS = ROOT / "reproducibility" / "mlp"
-COMPANION_ARCHIVE = ROOT / "SupplementalData" / "BRAID_VAE_Ridge_1SE_reproduction.zip"
+RIDGE_ARCHIVE = "braid_vae_ridge_inputs_v1.zip"
+RIDGE_URL = f"https://zenodo.org/records/25134210/files/{RIDGE_ARCHIVE}?download=1"
+RIDGE_SHA256 = "0eb1f96e2a72af89c326ffd4375d0ba0e0d3f676d3bd2e35fc8d3af12855aa6f"
 GROUPS = ("normal_GTEX", "normal_TCGA", "Stage_I", "Stage_II", "Stage_III")
 NAMES = dict(zip(GROUPS, ("GTEx normal", "TCGA normal", "Stage I", "Stage II", "Stage III")))
 PAIRS = (("normal_GTEX", "normal_TCGA"), ("normal_GTEX", "Stage_I"),
@@ -151,7 +154,10 @@ def load_decoder(checkpoint: Path) -> nn.Sequential:
     return model.eval()
 
 
-def patient_ig(latent: pd.DataFrame, assets: Path, output: Path) -> tuple[np.ndarray, list[dict]]:
+def patient_ig(
+    latent: pd.DataFrame, assets: Path, output: Path, *,
+    on_patient_ig: Callable[[str, np.ndarray], None] | None = None,
+) -> tuple[np.ndarray, list[dict]]:
     torch.set_num_threads(8)
     weights_fn, alphas_fn = approximation_parameters("gausslegendre")
     weights = torch.tensor(weights_fn(200), dtype=torch.float32)
@@ -187,6 +193,8 @@ def patient_ig(latent: pd.DataFrame, assets: Path, output: Path) -> tuple[np.nda
         if not np.isfinite(patient).all():
             raise ValueError(f"Non-finite attributions in {group}")
         group_means.append(patient.astype(np.float32).mean(0))
+        if on_patient_ig is not None:
+            on_patient_ig(group, patient)
     ig = np.mean(group_means, axis=0)
     np.save(output / "mean_abs_ig.npy", ig)
     pd.DataFrame(checks).to_csv(output / "captum_checks.csv", index=False)
@@ -252,7 +260,10 @@ def verify(assets: Path, entries: pd.DataFrame, sets: dict, ig: np.ndarray) -> d
     }
 
 
-def reproduce(assets: Path, output: Path) -> None:
+def reproduce(
+    assets: Path, output: Path, *,
+    on_patient_ig: Callable[[str, np.ndarray], None] | None = None,
+) -> None:
     if output.exists() and any(output.iterdir()):
         raise FileExistsError(f"Choose an empty output directory: {output}")
     output.mkdir(parents=True, exist_ok=True)
@@ -278,7 +289,7 @@ def reproduce(assets: Path, output: Path) -> None:
         np.testing.assert_allclose(restored, native.loc[group_mask, DIMENSIONS].to_numpy(), atol=1e-10, rtol=0)
     scores, models = fit_and_score(latent, assets, output)
     write_json(output / "ridge_fit.json", {"models": models, "device": "cpu"})
-    ig, _ = patient_ig(latent, assets, output)
+    ig, _ = patient_ig(latent, assets, output, on_patient_ig=on_patient_ig)
     entries, sets = select(scores, ig, genes, output)
     verification = verify(assets, entries, sets, ig)
     verification.update({
@@ -294,26 +305,61 @@ def reproduce(assets: Path, output: Path) -> None:
     print(f"All five gene lists and all 4,630 gene–dimension entries match the paper. See {output}", flush=True)
 
 
+def download(url: str, destination: Path) -> None:
+    """Fetch a versioned public Zenodo file. Never use unverified local substitutes."""
+    print(f"Downloading {url}", flush=True)
+    request = urllib.request.Request(url, headers={"User-Agent": "BRAID-VAE-reproduction/1.1.0"})
+    # Some macOS Python builds lack a system CA file. Keep TLS verification on.
+    context = ssl.create_default_context()
+    if not context.get_ca_certs():
+        import certifi
+        context.load_verify_locations(cafile=certifi.where())
+    try:
+        with urllib.request.urlopen(request, timeout=180, context=context) as response, \
+                destination.open("xb") as file:
+            shutil.copyfileobj(response, file, length=1024 * 1024)
+    except (urllib.error.URLError, TimeoutError) as exc:
+        raise SystemExit(
+            f"Could not download {destination.name} from Zenodo ({exc}). "
+            "Check that the specified version is public and accessible, or provide the "
+            "corresponding local ZIP (see --help)."
+        ) from exc
+
+
+def input_options(parser: argparse.ArgumentParser) -> None:
+    src = parser.add_mutually_exclusive_group()
+    src.add_argument("--assets-archive", type=Path, help=f"Local copy of {RIDGE_ARCHIVE}")
+    src.add_argument("--assets", type=Path, help="Trusted offline directory with manifest.json")
+
+
+def ridge_assets(args: argparse.Namespace, work: Path) -> Path:
+    if args.assets is not None:
+        return args.assets.resolve()
+    archive = args.assets_archive
+    if archive is None:
+        archive = work / RIDGE_ARCHIVE
+        download(RIDGE_URL, archive)
+    if sha256(archive) != RIDGE_SHA256:
+        raise ValueError(f"SHA-256 mismatch for {archive.name}. Refusing to load VAE weights.")
+    output = work / "ridge"
+    # Extract only the pinned release, into a private temporary directory.
+    with ZipFile(archive) as package:
+        package.extractall(output)
+    print(f"Verified {RIDGE_ARCHIVE} with SHA-256 {RIDGE_SHA256}", flush=True)
+    return output
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--assets", type=Path, help="Directory containing the input manifest and files")
+    input_options(parser)
     parser.add_argument("--outdir", type=Path, default=Path("results/ridge_1se_reproduction"))
     args = parser.parse_args()
     output = args.outdir.resolve()
-    if args.assets is not None:
-        reproduce(args.assets.resolve(), output)
-        return
-    for assets in (ASSETS, REPOSITORY_ASSETS):
-        if (assets / "manifest.json").is_file():
-            reproduce(assets, output)
-            return
-    if COMPANION_ARCHIVE.is_file():
-        with TemporaryDirectory(prefix="braid-ridge-") as temporary, ZipFile(COMPANION_ARCHIVE) as archive:
-            prefix = f"{ASSET_PATH.as_posix()}/"
-            archive.extractall(temporary, [name for name in archive.namelist() if name.startswith(prefix)])
-            reproduce(Path(temporary) / ASSET_PATH, output)
-        return
-    parser.error("Reproduction inputs are missing. Use a complete checkout or pass --assets PATH.")
+    if output.exists() and any(output.iterdir()):
+        parser.error("Choose an empty output directory.")
+    with TemporaryDirectory(prefix="braid-ridge-") as temp:
+        assets = ridge_assets(args, Path(temp))
+        reproduce(assets, output)
 
 
 if __name__ == "__main__":

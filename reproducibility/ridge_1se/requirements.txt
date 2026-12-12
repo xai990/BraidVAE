@@ -4,3 +4,5 @@ scipy==1.15.3
 scikit-learn==1.7.2
 torch==2.10.0
 captum==0.8.0
+threadpoolctl==3.6.0
+certifi==2026.1.4

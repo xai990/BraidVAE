@@ -14,4 +14,4 @@ COPY ridge/inputs ./reproducibility/ridge_1se/inputs
 COPY ridge/reference ./reproducibility/ridge_1se/reference
 LABEL org.opencontainers.image.title="BRAID-VAE 1-SE Ridge"
 ENTRYPOINT ["python", "/opt/braid/reproduce.py"]
-CMD ["--outdir", "/outputs/results"]
+CMD ["--assets", "/opt/braid/reproducibility/ridge_1se", "--outdir", "/outputs/results"]

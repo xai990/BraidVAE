@@ -10,12 +10,27 @@ and preparation of the historical expression inputs.
 
 ## Reproduce the paper gene lists
 
-`reproduce.py` fits the five 1-SE Ridge predictors on the bundled VAE
-representations and recomputes Integrated Gradients with the saved VAE decoders.
-It verifies all five gene lists and all 4,630 selected gene–dimension entries
-against the paper. Follow the [1-SE Ridge reproduction guide](reproducibility/ridge_1se/README.md)
-to set up and run a fresh clone. MLP is a comparator in the manuscript. The
-[historical MLP guide](reproducibility/mlp/README.md) documents its archived run.
+[The main script](reproduce.py) downloads the archived latent matrices,
+alignment parameters, scalers, gene order and five fitted VAE checkpoints
+from [Zenodo v1.1.0](https://doi.org/10.5281/zenodo.25134210). It fits the
+1-SE Ridge predictors, recomputes decoder attributions, and verifies five
+gene lists and all 4,630 gene–dimension memberships.
+
+From the repository root, run these commands in a Python 3.10 environment.
+
+```sh
+python -m pip install -r reproducibility/ridge_1se/requirements.txt
+python reproduce.py
+```
+
+The [1-SE Ridge guide](reproducibility/ridge_1se/README.md) describes offline
+ZIP input and the verification report in `results/ridge_1se_reproduction`.
+
+- [Fixed-VAE permutations for Supplemental Table S10](reproducibility/ridge_1se/README.md#supplemental-table-s10)
+  use the same archived models and the original sample design.
+- [Figure 2](reproducibility/figure2/README.md) uses [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25076582) in a
+  separate environment.
+- The [MLP guide](reproducibility/mlp/README.md) covers the archived comparator.
 
 ## Docker for the paper gene lists
 
