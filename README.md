@@ -26,7 +26,7 @@ python reproduce.py
 The [1-SE Ridge guide](reproducibility/ridge_1se/README.md) describes offline
 ZIP input and the verification report in `results/ridge_1se_reproduction`.
 
-- [Fixed-VAE permutations for Supplemental Table S10](reproducibility/ridge_1se/README.md#supplemental-table-s10)
+- [Fixed-VAE permutations for Supplemental Table S2](reproducibility/ridge_1se/README.md#supplemental-table-s2)
   use the same archived models and the original sample design.
 - [Figure 2](reproducibility/figure2/README.md) uses [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25076582) in a
   separate environment.

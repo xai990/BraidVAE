@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce Supplemental Table S10 with fixed VAE weights and fixed alignment."""
+"""Reproduce Supplemental Table S2 with fixed VAE weights and fixed alignment."""
 from __future__ import annotations
 
 import argparse
@@ -227,7 +227,7 @@ def write_results(output, n, genes, names, entries, observed, counts):
             table[test + "_q_BH"] = q
         summaries.append(row)
         tables.append(table)
-    prefix = "Supplemental_Table_S10" if n == 1000 else f"pilot_{n}"
+    prefix = "Supplemental_Table_S2" if n == 1000 else f"pilot_{n}"
     pd.DataFrame(summaries).to_csv(output / f"{prefix}_summary.csv", index=False)
     pd.concat(tables).to_csv(output / f"{prefix}_gene_statistics.csv", index=False)
     print(f"Distinct S1 genes with q < 0.05 in a matching comparison: {len(unique)}")
@@ -254,7 +254,7 @@ def main():
     reproduce.input_options(parser)
     parser.add_argument("--zenodo-zip", type=Path, help="Offline copy of figure2_assets_v1.zip")
     parser.add_argument("--jobs", type=int, default=4, help="Number of permutation workers")
-    parser.add_argument("--permutations", type=int, default=1000, help="Use 1000 for Table S10")
+    parser.add_argument("--permutations", type=int, default=1000, help="Use 1000 for Table S2")
     args = parser.parse_args()
     if not 1 <= args.permutations <= 1000 or args.jobs < 1:
         parser.error("Choose 1 to 1000 permutations and a positive worker count.")
@@ -264,7 +264,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     if args.permutations != 1000:
         print("Pilot only. These are not the manuscript permutation counts.", flush=True)
-    with tempfile.TemporaryDirectory(prefix="braid-s10-") as temp:
+    with tempfile.TemporaryDirectory(prefix="braid-s2-") as temp:
         work = Path(temp)
         assets = reproduce.ridge_assets(args, work)
         archive = args.zenodo_zip

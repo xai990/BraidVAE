@@ -25,7 +25,8 @@ and per-comparison checks.
 | Stage II → Stage III | 23.7137 | 1.025551 | 4 | 641 | 715 |
 
 The five penalties and all 160 dimension scores agreed with the macOS
-reference. Validation MSE matched Table VII to six decimal places. The largest
+reference. The five validation MSEs matched the macOS reference to six
+decimal places. Table II reports these values to four decimal places. The largest
 absolute difference in the mean absolute Integrated Gradients matrix was
 2.79 × 10⁻⁸. All 25 Captum spot checks passed. Every candidate set matched
 Supplemental Table S1 (Jaccard 1.00 in each comparison), including all 4,630
@@ -94,7 +95,7 @@ the manuscript's archived figures.
 This section reports historical results only. The R scripts and container build
 files are maintained locally. This run used the stricter curation protocol. The main analysis
 uses 1,129 matched records. The checks below cover the earlier R run only and
-do not validate Table V or Supplemental Table S4.
+do not validate Table VII or Supplemental Table S7.
 
 The analysis reconstructed the curated cohort of **1,123 samples from 1,017
 donors**, with group sizes 89, 109, 157, 549, and 219. BRAID gene lists were used

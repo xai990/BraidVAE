@@ -1,4 +1,4 @@
-# Reproduce the five gene lists and Supplemental Table S10
+# Reproduce the five gene lists and Supplemental Table S2
 
 Use the repository root as the working directory. The gene-list workflow
 starts from fixed VAE representations, alignment parameters, and five trained
@@ -64,7 +64,7 @@ differs. The expected counts in manuscript order are 1,048, 1,028, 754, 506,
 and 641 genes. The five lists contain 1,509 distinct genes and 4,630
 gene–dimension entries.
 
-## Supplemental Table S10
+## Supplemental Table S2
 
 ```sh
 python fixed_vae_permutations.py
@@ -96,8 +96,8 @@ is applied separately over 4,098 genes per comparison and test. This
 conditional analysis leaves upstream representation learning fixed.
 
 The outputs under `results/fixed_vae_permutations` include the verified
-observed run, `Supplemental_Table_S10_summary.csv` and
-`Supplemental_Table_S10_gene_statistics.csv`. For the joint test, 352, 306,
+observed run, `Supplemental_Table_S2_summary.csv` and
+`Supplemental_Table_S2_gene_statistics.csv`. For the joint test, 352, 306,
 163, 83, and 103 genes in the corresponding S1 lists have adjusted p < 0.05.
 There are 655 distinct genes across these overlaps. Reduce `--jobs` from
 four if needed. Runs with fewer than 1,000 permutations use a pilot filename.
